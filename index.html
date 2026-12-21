@@ -568,7 +568,8 @@ function catchCards(){
   [...(sheetData?.newItems||[]), ...(sheetData?.allItems||[])].forEach(it => { if (it.image) pics[fishKey(it.name)] = it.image; });
   return catchData.items.map((it,i) => {
     const key = fishKey(it.name);
-    const img = pics[key] || Object.entries(pics).find(([k]) => k && (key.includes(k) || k.includes(key)))?.[1];
+    // LINEで送った写真（AIが商品と合わせたもの）→ なければスプレッドシートの同じ魚の写真
+    const img = it.image || pics[key] || Object.entries(pics).find(([k]) => k && (key.includes(k) || k.includes(key)))?.[1];
     const ps = it.prices || [], p0 = ps[0] || {};
     const same = ps.every(p => p.yen === p0.yen && p.unit === p0.unit);
     const price = same ? `¥${p0.yen.toLocaleString()}` : ps.map(p => `${p.label?esc(p.label)+' ':''}¥${p.yen.toLocaleString()}`).join(' / ');
