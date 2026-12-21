@@ -554,7 +554,7 @@ function makeCard(it, i, isNew){
 
 // ===== LINE配信の「水揚げ情報」（LINE自動返信のGASが保存）=====
 // 3日以内の配信があれば新着アイテムに出す。なければスプレッドシートの新着を出す。
-const CATCH_URL = '';   // LINE自動返信GASのウェブアプリURL + '?catch=1'
+const CATCH_URL = 'https://script.google.com/macros/s/AKfycbz6ACEIdFHhEbGJyC-A7J35h6-aAJCsGnq2VWJz8pP1m3k4sGyWRAhgyGLcYdgtLqHJ/exec?catch=1';   // LINE自動返信GASのウェブアプリ（水揚げ情報）
 const CATCH_DAYS = 3;
 let catchData = null, sheetData = null;
 const kana = s => String(s||'').replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
