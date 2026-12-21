@@ -99,6 +99,11 @@ section{padding:100px 5%;}
 .items-tab{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px 8px 0 0;cursor:pointer;border:none;background:none;color:#888;transition:all 0.2s;}
 .items-tab.active{background:var(--coral-lt);color:var(--coral);border-bottom:2px solid var(--coral);margin-bottom:-2px;}
 .items-panel{display:none;}.items-panel.active{display:block;}
+.catch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:-0.5rem 0 1.2rem;font-size:14px;color:var(--ink);}
+.catch-head b{font-size:16px;}
+.catch-head span{font-size:12px;color:#888;}
+.item-stock{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#1a6b5e;background:#e3f3ef;border-radius:999px;padding:1px 8px;vertical-align:middle;}
+.item-size{font-size:11px;color:#888;}
 .items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
 .item-card{background:var(--white);border:1.5px solid #f0e8de;border-radius:12px;overflow:hidden;transition:transform 0.18s;}
 .item-card:hover{transform:translateY(-3px);}
@@ -422,6 +427,7 @@ footer{background:var(--ink);color:rgba(255,255,255,0.4);padding:2.5rem 5%;displ
 
     <!-- 新着 -->
     <div class="items-panel active" id="tab-new">
+      <div class="catch-head" id="catch-head" style="display:none"></div>
       <div class="items-grid" id="grid-new"></div>
     </div>
 
@@ -546,12 +552,61 @@ function makeCard(it, i, isNew){
   </div>`;
 }
 
+// ===== LINE配信の「水揚げ情報」（LINE自動返信のGASが保存）=====
+// 3日以内の配信があれば新着アイテムに出す。なければスプレッドシートの新着を出す。
+const CATCH_URL = '';   // LINE自動返信GASのウェブアプリURL + '?catch=1'
+const CATCH_DAYS = 3;
+let catchData = null, sheetData = null;
+const kana = s => String(s||'').replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
+const fishKey = s => kana(s).replace(/[（(].*?[)）]/g,'').replace(/^(活|生|ボイル|冷凍|天然|釜揚げ)+/,'').replace(/[\s　]/g,'');
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function catchEmoji(n){ n=kana(n);
+  if(/カニ|ガニ/.test(n))return '🦀'; if(/カキ|ガキ/.test(n))return '🦪'; if(/ハマグリ|シジミ|貝|アサリ/.test(n))return '🐚';
+  if(/タコ|蛸/.test(n))return '🐙'; if(/イカ/.test(n))return '🦑'; if(/エビ|海老/.test(n))return '🦐'; return '🐟'; }
+function catchCards(){
+  const pics = {};   // スプレッドシートの商品の写真を、魚の名前で引く
+  [...(sheetData?.newItems||[]), ...(sheetData?.allItems||[])].forEach(it => { if (it.image) pics[fishKey(it.name)] = it.image; });
+  return catchData.items.map((it,i) => {
+    const key = fishKey(it.name);
+    const img = pics[key] || Object.entries(pics).find(([k]) => k && (key.includes(k) || k.includes(key)))?.[1];
+    const ps = it.prices || [], p0 = ps[0] || {};
+    const same = ps.every(p => p.yen === p0.yen && p.unit === p0.unit);
+    const price = same ? `¥${p0.yen.toLocaleString()}` : ps.map(p => `${p.label?esc(p.label)+' ':''}¥${p.yen.toLocaleString()}`).join(' / ');
+    return `<div class="item-card new-card">
+      <div class="item-img ${bgCycle[i%3]}">${img ? `<img src="${esc(img)}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:38px;">${catchEmoji(it.name)}</span>`}</div>
+      <div class="item-body">
+        <span class="item-new">NEW</span>${it.stock ? `<span class="item-stock">${esc(it.stock)}</span>` : ''}
+        <p class="item-name">${esc(it.name)}</p>
+        <p class="item-origin">${esc(it.origin)}${it.size ? ` <span class="item-size">${esc(it.size)}</span>` : ''}</p>
+        <span class="item-price">${price}</span><span class="item-unit">/${esc(p0.unit||'')}</span>
+      </div></div>`;
+  }).join('');
+}
+function catchFresh(){
+  return catchData && Array.isArray(catchData.items) && catchData.items.length && catchData.at
+    && Date.now() - catchData.at < CATCH_DAYS * 864e5;
+}
+function renderCatch(){
+  const head = document.getElementById('catch-head');
+  if (!catchFresh()) { head.style.display = 'none'; return false; }
+  const d = new Date(catchData.at), w = '日月火水木金土'[d.getDay()];
+  head.innerHTML = `<b>📅 ${d.getMonth()+1}月${d.getDate()}日（${w}）の水揚げ・入荷情報</b><span>LINE配信から自動で更新しています。数に限りがあります。</span>`;
+  head.style.display = 'flex';
+  document.getElementById('grid-new').innerHTML = catchCards();
+  return true;
+}
+function loadCatch(){
+  if (!CATCH_URL) return;
+  fetch(CATCH_URL).then(r => r.json()).then(d => { catchData = d; renderCatch(); }).catch(() => {});
+}
+
 function renderItems(data){
+  sheetData = data;
   const newItems = data.newItems || [];
   const allItems = data.allItems || [];
   const all = [...newItems, ...allItems];
 
-  document.getElementById('grid-new').innerHTML = newItems.length
+  if (!renderCatch()) document.getElementById('grid-new').innerHTML = newItems.length
     ? newItems.map((it,i)=>makeCard(it,i,true)).join('')
     : '<p style="color:#aaa;font-size:14px;padding:1rem;">現在新着アイテムはありません</p>';
 
@@ -576,11 +631,13 @@ function showLoading(){
 
 function loadItems(){
   showLoading();
+  loadCatch();
   fetch(GAS_URL)
     .then(r=>r.json())
     .then(data=>renderItems(data))
     .catch(()=>{
       ['grid-new','grid-all','grid-market'].forEach(id=>{
+        if (id === 'grid-new' && catchFresh()) return;   // 水揚げ情報は出せている
         const el = document.getElementById(id);
         if(el) el.innerHTML = '<p style="color:#e05a30;font-size:13px;padding:1rem;">データ読み込みエラー</p>';
       });
