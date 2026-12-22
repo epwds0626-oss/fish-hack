@@ -184,6 +184,9 @@ nav.solid .nav-links a{color:var(--ink)}
 .route .node.end{background:var(--sea);color:#fff;border-color:var(--sea)}
 .arrow{color:#a8b4bb;font-weight:900}
 .route .note{font-size:13px;color:var(--mute);margin-top:12px}
+.box-photo{position:relative;margin-top:28px;border-radius:20px;overflow:hidden;aspect-ratio:21/8}
+.box-photo img{width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.box-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 18px;color:#fff;font-weight:900;font-size:clamp(15px,2vw,20px);background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .save{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
 .save div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
 .save b{display:block;font-size:17px;font-weight:900;margin:8px 0 6px}
@@ -272,6 +275,7 @@ footer a{color:rgba(255,255,255,.75)}
   .str-body{padding:26px 22px 28px}
   .save{grid-template-columns:1fr}
   .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+  .box-photo{aspect-ratio:4/3}
   .flow{grid-template-columns:1fr 1fr}
   .items-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 20px -10px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s}
@@ -332,7 +336,7 @@ footer a{color:rgba(255,255,255,.75)}
 <section id="problem">
   <div class="wrap prob">
     <div class="prob-photo fade">
-      <img src="https://images.unsplash.com/photo-1755589299407-027a55c43040?w=1000&q=72&auto=format&fit=crop" alt="営業中の厨房で調理する料理人" loading="lazy">
+      <img src="img/kitchen/prep.jpg" alt="おろしたイワシを氷水で洗う手元" loading="lazy">
       <div class="clock"><b>2〜3<small style="font-size:16px">時間</small></b><span>市場への仕入れ 1回あたり</span></div>
     </div>
     <div class="fade">
@@ -413,7 +417,7 @@ footer a{color:rgba(255,255,255,.75)}
         </div>
       </article>
       <article class="str-item fade">
-        <div class="str-photo"><img src="https://images.unsplash.com/photo-1711991022613-63df8929f311?w=1100&q=72&auto=format&fit=crop" alt="魚を切りつける料理人" loading="lazy"><span class="num">03</span></div>
+        <div class="str-photo"><img src="img/kitchen/chef.jpg" alt="えんやどっと丸の厨房でイワシをおろす料理人" loading="lazy" style="object-position:center 50%"><span class="num">03</span></div>
         <div class="str-body">
           <h3>運営しているのは、<br>大洗の海鮮料理店です。</h3>
           <p>Fish Hackは、明治40年（1907年）から続く大洗の海鮮和食「えんやどっと丸」を営む会社が運営しています。魚をさばくのは、毎日お客様に魚を出している自店の厨房です。「この料理ならこの切り方」という料理人どうしの相談も、気軽にどうぞ。</p>
@@ -494,6 +498,7 @@ footer a{color:rgba(255,255,255,.75)}
         <p class="note">間に入る業者が少ないので、鮮度を保ったまま、翌朝にはお店に届きます。</p>
       </div>
     </div>
+    <figure class="box-photo fade"><img src="img/kitchen/box.jpg" alt="ホタテ、アジ、ヤリイカ、ボタンエビを氷の上に詰めた箱" loading="lazy"><figcaption>その日の魚を箱に詰めて、お店へ送ります。</figcaption></figure>
     <div class="save">
       <div class="fade"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>時間が浮く</b><p>市場通いと下処理の時間を、料理と接客、お店づくりに使えます。</p></div>
       <div class="fade"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><b>ロスとゴミが減る</b><p>必要な部位をグラムで注文できるので、使わない部分の仕入れと廃棄が減ります。</p></div>
@@ -520,7 +525,7 @@ footer a{color:rgba(255,255,255,.75)}
         <div class="screen-top"><span>‹ Fish Hack</span><span>≡</span></div>
         <div class="chat" id="chat">
           <div class="msg fh"><span class="who">Fish Hack</span>おはようございます。本日の水揚げです🐟<br>○活ヒラメ 大洗産 2kgup ¥4,200/kg<br>○活マダイ 大洗産 ¥2,600/kg<br>○活マガキ 宮城県産 ¥380/個</div>
-          <div class="msg fh pic"><div class="pg"><img src="img/oarai/g-madai.jpg" alt=""><img src="img/oarai/g-iseebi.jpg" alt=""><img src="img/oarai/g-tachiuo.jpg" alt=""><img src="img/oarai/g-hamaguri.jpg" alt=""></div></div>
+          <div class="msg fh pic"><div class="pg"><img src="img/kitchen/madai.jpg" alt=""><img src="img/kitchen/houbou.jpg" alt=""><img src="img/kitchen/ebi-ika.jpg" alt=""><img src="img/kitchen/hotate-ika.jpg" alt=""></div></div>
           <div class="msg me">ヒラメ2kg、三枚おろしで。<br>カキも20個お願いします！</div>
           <div class="msg fh"><span class="who">Fish Hack</span>ご注文ありがとうございます。<br>本日発送、明日の朝お届けします。</div>
         </div>
@@ -596,7 +601,7 @@ footer a{color:rgba(255,255,255,.75)}
 <footer>
   <div class="wrap">
     <span>© 2025 Fish Hack / One Table Design</span>
-    <span>写真：大洗港で撮影（一部 <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> のイメージ写真）</span>
+    <span>写真：大洗港と自店の厨房で撮影</span>
   </div>
 </footer>
 
