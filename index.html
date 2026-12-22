@@ -606,15 +606,16 @@ footer a{color:rgba(255,255,255,.75)}
 </footer>
 
 <div class="mbar" id="mbar">
-  <a href="mailto:epw.ds0626@gmail.com?subject=【Fish Hack】お問い合わせ" class="btn mail">メールで相談</a>
+  <a href="#" class="btn btn-line line-link" target="_blank" rel="noopener" hidden>LINEで相談</a>
+  <a href="mailto:epw.ds0626@gmail.com?subject=【Fish Hack】お問い合わせ" class="btn mail mail-fallback">メールで相談</a>
   <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="btn btn-red">無料で会員登録</a>
 </div>
 
 <script>
 // ===== GAS URL（スプレッドシート連携） =====
 // FishHack公式LINEの友だち追加URL（https://lin.ee/… など）。入れるとLINEの問い合わせボタンが出ます。
-const LINE_URL = '';
-if (LINE_URL) document.querySelectorAll('.line-link').forEach(a => { a.href = LINE_URL; a.hidden = false; });
+const LINE_URL = 'https://line.me/R/ti/p/@150uousl';
+if (LINE_URL) { document.querySelectorAll('.line-link').forEach(a => { a.href = LINE_URL; a.hidden = false; }); document.querySelectorAll('.mail-fallback').forEach(a => a.hidden = true); }
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbynDGIjFjzalX-sxUkL0ak_Q2zVt0ViXWxYVtECRgFLH37oJk5r-pHX9eINd0St0r4F/exec';
 // ===== LINE配信の「水揚げ情報」（LINE自動返信のGASが保存）=====
 const CATCH_URL = 'https://script.google.com/macros/s/AKfycbz6ACEIdFHhEbGJyC-A7J35h6-aAJCsGnq2VWJz8pP1m3k4sGyWRAhgyGLcYdgtLqHJ/exec?catch=1';
