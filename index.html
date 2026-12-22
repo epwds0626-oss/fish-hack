@@ -245,9 +245,11 @@ nav.solid .nav-links a{color:var(--ink)}
 .contact dl{display:grid;grid-template-columns:90px 1fr;gap:10px 16px;font-size:15px}
 .contact dt{color:var(--mute);font-weight:700;font-size:13px;padding-top:2px}
 .contact dd a{color:var(--sea2);font-weight:700}
-.tel-card{background:var(--ice);border-radius:18px;padding:26px}
-.tel-card a.tel{display:block;font-family:var(--num);font-weight:800;font-size:30px;text-decoration:none;color:var(--ink);margin:6px 0}
-.tel-card small{color:var(--mute)}
+.ask-card{background:var(--ice);border-radius:18px;padding:26px;display:grid;gap:12px}
+.ask-card p{font-size:14px;color:var(--mute)}
+.ask-card .btn{width:100%;padding:14px 20px;font-size:15px}
+.btn-mail{background:var(--sea);color:#fff}
+.btn-line{background:var(--green);color:#fff}
 footer{background:var(--sea);color:rgba(255,255,255,.6);padding:34px 0;font-size:12px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 footer a{color:rgba(255,255,255,.75)}
@@ -275,7 +277,7 @@ footer a{color:rgba(255,255,255,.75)}
   .mbar.on{transform:none}
   .mbar a{padding:13px 10px;font-size:15px}
   footer{padding-bottom:100px}
-  .mbar .tel{background:var(--ice);color:var(--ink);border:1px solid var(--line)}
+  .mbar .mail{background:var(--ice);color:var(--ink);border:1px solid var(--line)}
 }
 @media(max-width:520px){
   .flow{grid-template-columns:1fr}
@@ -551,7 +553,7 @@ footer a{color:rgba(255,255,255,.75)}
       <details><summary>どんな切り方に対応していますか？</summary><p>三枚おろし、フィレ、柵どり、グラム指定のカットなどに対応しています。丸のままでのお届けもできます。料理に合わせた切り方のご相談もお気軽にどうぞ。</p></details>
       <details><summary>どんな魚が買えますか？</summary><p>大洗港で水揚げされる地魚を中心に、20種類以上を扱っています。その日の水揚げによって変わるので、LINEでお届けする入荷情報と、このページの「今日の入荷」をご覧ください。</p></details>
       <details><summary>欲しい魚を前もって頼めますか？</summary><p>はい、LINEでご相談ください。水揚げの状況を見ながら、ご希望に近い魚をご用意します。</p></details>
-      <details><summary>配送エリアと送料を知りたいです。</summary><p>お店の場所によって変わります。お電話かメールでお問い合わせいただくか、会員登録の際にお知らせください。</p></details>
+      <details><summary>配送エリアと送料を知りたいです。</summary><p>お店の場所によって変わります。メールかLINEでお問い合わせいただくか、会員登録の際にお知らせください。</p></details>
     </div>
   </div>
 </section>
@@ -581,10 +583,11 @@ footer a{color:rgba(255,255,255,.75)}
         <dt>会社サイト</dt><dd><a href="https://epwds0626-oss.github.io/onetable-design/" target="_blank" rel="noopener">One Table Design</a></dd>
       </dl>
     </div>
-    <div class="tel-card">
-      <small>お電話でのご相談</small>
-      <a class="tel" href="tel:0292672278">029-267-2278</a>
-      <small>切り方や配送のご相談もお気軽にどうぞ。</small>
+    <div class="ask-card">
+      <p>切り方や配送のご相談も、メールかLINEでお気軽にどうぞ。</p>
+      <a class="btn btn-mail" href="mailto:epw.ds0626@gmail.com?subject=【Fish Hack】お問い合わせ">メールで問い合わせる</a>
+      <a class="btn btn-line line-link" href="#" target="_blank" rel="noopener" hidden>LINEで問い合わせる</a>
+      <p class="line-note">会員さまとは、お店専用のLINEグループでやりとりします。</p>
     </div>
   </div>
 </section>
@@ -597,12 +600,15 @@ footer a{color:rgba(255,255,255,.75)}
 </footer>
 
 <div class="mbar" id="mbar">
-  <a href="tel:0292672278" class="btn tel">電話する</a>
+  <a href="mailto:epw.ds0626@gmail.com?subject=【Fish Hack】お問い合わせ" class="btn mail">メールで相談</a>
   <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="btn btn-red">無料で会員登録</a>
 </div>
 
 <script>
 // ===== GAS URL（スプレッドシート連携） =====
+// FishHack公式LINEの友だち追加URL（https://lin.ee/… など）。入れるとLINEの問い合わせボタンが出ます。
+const LINE_URL = '';
+if (LINE_URL) document.querySelectorAll('.line-link').forEach(a => { a.href = LINE_URL; a.hidden = false; });
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbynDGIjFjzalX-sxUkL0ak_Q2zVt0ViXWxYVtECRgFLH37oJk5r-pHX9eINd0St0r4F/exec';
 // ===== LINE配信の「水揚げ情報」（LINE自動返信のGASが保存）=====
 const CATCH_URL = 'https://script.google.com/macros/s/AKfycbz6ACEIdFHhEbGJyC-A7J35h6-aAJCsGnq2VWJz8pP1m3k4sGyWRAhgyGLcYdgtLqHJ/exec?catch=1';
