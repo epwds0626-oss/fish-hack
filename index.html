@@ -3,558 +3,576 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fish Hack | 大洗の地魚を料理人へ</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Noto+Serif+JP:wght@300;400;700&family=Nunito:wght@400;700;900&family=M+PLUS+Rounded+1c:wght@400;700;900&display=swap" rel="stylesheet">
+<title>Fish Hack | 大洗港の朝獲れ地魚を、さばいて厨房へ</title>
+<meta name="description" content="大洗港で水揚げされた地魚を、三枚おろし・フィレ・グラム指定で飲食店へ。14時までの注文で即日発送、翌朝お届け。注文はいつものLINEで。初期費用・月会費0円。">
+<meta property="og:title" content="Fish Hack | 仕入れに、もう朝を使わない。">
+<meta property="og:description" content="大洗港の朝獲れ地魚を、さばいた状態で翌朝あなたの厨房へ。注文はLINEで。">
+<meta property="og:image" content="https://images.unsplash.com/photo-1563557908-b7787229f123?w=1200&h=630&fit=crop&q=75">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
+*{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --ink:#1a1612;
-  --sand:#c8b49a;
-  --sand-lt:#ede5d8;
-  --ocean:#1a4a6b;
-  --ocean-lt:#e8f2f8;
-  --coral:#e05a30;
-  --coral-lt:#fdf0ea;
-  --teal:#0f7c6e;
-  --cream:#faf7f2;
-  --white:#ffffff;
+  --sea:#0b2433; --sea2:#123a50; --ice:#f4f8fa; --paper:#fbfaf7; --line:#e3e8eb;
+  --ink:#16222b; --mute:#5d6b74; --red:#e2482c; --red-dk:#c23a20; --gold:#c9a35b; --green:#06c755;
+  --mincho:'Shippori Mincho B1',serif; --goth:'Zen Kaku Gothic New',sans-serif; --num:'Inter','Zen Kaku Gothic New',sans-serif;
 }
-html{scroll-behavior:smooth;}
-body{font-family:'Noto Serif JP',serif;color:var(--ink);background:var(--cream);}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--goth);color:var(--ink);background:var(--paper);line-height:1.8;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.eyebrow{font-family:var(--num);font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--red);text-transform:uppercase}
+.h2{font-family:var(--mincho);font-weight:800;font-size:clamp(26px,4.2vw,42px);line-height:1.35;margin:.4em 0 .5em;letter-spacing:.02em}
+.lead{color:var(--mute);font-size:clamp(14px,1.6vw,16px);max-width:640px}
+section{padding:96px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:900;font-size:16px;text-decoration:none;border-radius:999px;padding:16px 30px;transition:transform .15s,box-shadow .15s,background .15s;cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff;box-shadow:0 10px 24px -10px rgba(226,72,44,.7)}
+.btn-red:hover{background:var(--red-dk)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(4px)}
+.btn-ghost:hover{background:rgba(255,255,255,.22)}
+.fade{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.fade.on{opacity:1;transform:none}
 
 /* ===== NAV ===== */
-nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,247,242,0.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(200,180,154,0.3);padding:0 5%;}
-.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;}
-.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
-.nav-logo-icon{width:36px;height:36px;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;}
-.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--ink);letter-spacing:1px;}
-.nav-links{display:flex;gap:2rem;}
-.nav-links a{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;opacity:0.7;transition:opacity 0.2s;}
-.nav-links a:hover{opacity:1;}
-.nav-cta{font-family:'Nunito',sans-serif;font-size:12px;font-weight:900;background:var(--coral);color:#fff;padding:8px 18px;border-radius:20px;text-decoration:none;transition:background 0.2s;}
-.nav-cta:hover{background:#c04a22;}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,box-shadow .25s}
+nav.solid{background:rgba(251,250,247,.95);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+nav.solid .logo{color:var(--ink)}
+.logo-mark{width:34px;height:34px;border-radius:9px;background:var(--red);display:grid;place-items:center}
+.logo-mark svg{width:20px;height:20px}
+.logo b{font-family:var(--num);font-weight:800;font-size:19px;letter-spacing:.02em}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:14px;font-weight:700;text-decoration:none;color:rgba(255,255,255,.88)}
+nav.solid .nav-links a{color:var(--ink)}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{background:var(--red);color:#fff!important;padding:9px 18px;border-radius:999px;font-size:13px!important}
+.nav-cta:hover{background:var(--red-dk)}
 
 /* ===== HERO ===== */
-.hero{height:100vh;min-height:600px;background:linear-gradient(160deg,#0d2235 0%,#1a4a6b 40%,#2d6a5e 100%);display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding-top:64px;}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80') center/cover no-repeat;opacity:0.25;}
-.hero-content{position:relative;z-index:1;padding:0 5%;}
-.hero-en{font-family:'Cormorant Garamond',serif;font-size:clamp(72px,12vw,140px);font-weight:300;color:var(--white);letter-spacing:0.05em;line-height:0.9;opacity:0.95;}
-.hero-ja{font-size:clamp(15px,2vw,20px);font-weight:300;color:rgba(255,255,255,0.8);letter-spacing:0.2em;margin-top:1.5rem;}
-.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0.5;}
-.hero-scroll span{font-family:'Nunito',sans-serif;font-size:10px;color:#fff;letter-spacing:0.2em;}
-.hero-scroll-line{width:1px;height:40px;background:rgba(255,255,255,0.5);animation:scrollLine 1.8s ease-in-out infinite;}
-@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}51%{transform:scaleY(1);transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--sea)}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1563557908-b7787229f123?w=2000&q=75&auto=format&fit=crop') center 40%/cover no-repeat;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
+@keyframes heroZoom{to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,30,.55) 0%,rgba(6,20,30,.35) 35%,rgba(6,20,30,.92) 100%)}
+.hero-in{position:relative;z-index:1;padding:140px 0 72px;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:999px;backdrop-filter:blur(4px)}
+.hero-tag i{width:8px;height:8px;border-radius:50%;background:#46e08a;box-shadow:0 0 0 0 rgba(70,224,138,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(70,224,138,0)}100%{box-shadow:0 0 0 0 rgba(70,224,138,0)}}
+.hero h1{font-family:var(--mincho);font-weight:800;font-size:clamp(38px,7.4vw,84px);line-height:1.2;letter-spacing:.02em;margin:22px 0 18px;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:#ffd7cd}
+.hero p.sub{font-size:clamp(15px,2vw,19px);font-weight:500;max-width:620px;color:rgba(255,255,255,.9)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border-top:1px solid rgba(255,255,255,.22)}
+.hero-facts div{padding:18px 16px 0;border-right:1px solid rgba(255,255,255,.14)}
+.hero-facts div:last-child{border-right:0}
+.hero-facts b{display:block;font-family:var(--num);font-weight:800;font-size:clamp(22px,3vw,32px);line-height:1.2}
+.hero-facts b small{font-family:var(--goth);font-size:.5em;font-weight:700;margin-left:2px}
+.hero-facts span{font-size:12px;color:rgba(255,255,255,.72)}
 
-/* ===== SECTION BASE ===== */
-section{padding:100px 5%;}
-.section-en{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,80px);font-weight:300;line-height:1;margin-bottom:0.4em;}
-.section-ja{font-size:clamp(14px,1.8vw,18px);font-weight:300;letter-spacing:0.15em;color:#666;margin-bottom:2.5rem;}
-.section-body{font-size:clamp(14px,1.6vw,17px);line-height:2;font-weight:300;}
-.inner{max-width:1100px;margin:0 auto;}
+/* ===== PROBLEM ===== */
+#problem{background:var(--paper)}
+.prob{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.prob-photo{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;background:#1b1b1b}
+.prob-photo img{width:100%;height:100%;object-fit:cover}
+.prob-photo .clock{position:absolute;left:18px;bottom:18px;background:#fff;color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.clock b{font-family:var(--num);font-size:30px;font-weight:800;color:var(--red);line-height:1}
+.clock span{display:block;font-size:12px;color:var(--mute);font-weight:700}
+.prob-list{list-style:none;margin:26px 0 0;display:grid;gap:12px}
+.prob-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.prob-list .ic{flex:0 0 36px;height:36px;border-radius:10px;background:#fdece8;color:var(--red);display:grid;place-items:center;font-weight:900;font-family:var(--num)}
+.prob-list b{display:block;font-size:16px}
+.prob-list small{font-size:13px;color:var(--mute)}
 
-/* ===== VISION ===== */
-#vision{background:var(--cream);padding-top:140px;}
-.vision-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
-.vision-text .section-en{color:var(--ocean);}
-.vision-accent{width:48px;height:2px;background:var(--sand);margin:2rem 0;}
-.vision-img{width:100%;aspect-ratio:4/3;border-radius:4px;overflow:hidden;position:relative;background:#0d1f2e;}
+/* ===== TIME CALC ===== */
+#time{background:var(--sea);color:#fff;position:relative;overflow:hidden}
+#time::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 400px at 85% 0%,rgba(226,72,44,.25),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(70,160,200,.2),transparent 60%)}
+#time .wrap{position:relative}
+#time .lead{color:rgba(255,255,255,.72)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.calc-in,.calc-out{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:28px}
+.field{margin-bottom:24px}
+.field:last-child{margin-bottom:0}
+.field label{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:15px;margin-bottom:10px}
+.field label output{font-family:var(--num);font-weight:800;font-size:22px;color:#ffd7cd}
+.field input[type=range]{width:100%;accent-color:var(--red);height:28px}
+.field .hint{font-size:12px;color:rgba(255,255,255,.55)}
+.calc-out{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(226,72,44,.22),rgba(255,255,255,.04))}
+.calc-out .big{font-family:var(--num);font-weight:800;font-size:clamp(56px,9vw,96px);line-height:1;letter-spacing:-.02em}
+.calc-out .big small{font-family:var(--goth);font-size:.28em;font-weight:900;margin-left:6px}
+.calc-out .cap{font-weight:700;color:rgba(255,255,255,.8);margin-bottom:8px}
+.calc-rows{margin-top:22px;border-top:1px solid rgba(255,255,255,.18);padding-top:16px;display:grid;gap:8px}
+.calc-rows div{display:flex;justify-content:space-between;font-size:15px}
+.calc-rows b{font-family:var(--num);font-weight:800}
+.calc-note{font-size:12px;color:rgba(255,255,255,.55);margin-top:14px}
 
-/* ===== ISSUE ===== */
-#issue{background:var(--ink);color:#fff;}
-#issue .section-en{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,80px);font-weight:300;line-height:1;margin-bottom:0.4em;color:rgba(255,255,255,0.5);-webkit-text-stroke:1px rgba(255,255,255,0.3);}
-#issue .section-ja{font-size:clamp(14px,1.8vw,18px);font-weight:300;letter-spacing:0.15em;color:rgba(255,255,255,0.7);margin-bottom:2.5rem;}
-.issue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:3rem;}
-.issue-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);padding:2rem;transition:background 0.3s;}
-.issue-card:hover{background:rgba(255,255,255,0.07);}
-.issue-num{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:var(--coral);opacity:0.8;margin-bottom:1rem;}
-.issue-title{font-size:16px;font-weight:700;margin-bottom:0.8rem;color:rgba(255,255,255,0.95);}
-.issue-text{font-size:13px;line-height:1.9;color:rgba(255,255,255,0.65);font-weight:300;}
-
-/* ===== FEATURES ===== */
-#features{background:var(--white);}
-#features .section-en{color:var(--teal);}
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
-.feat-card{padding:2.5rem 2rem;border:1px solid var(--sand-lt);border-radius:4px;position:relative;overflow:hidden;transition:border-color 0.3s;}
-.feat-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--coral);}
-.feat-card:hover{border-color:var(--sand);}
-.feat-icon{font-size:36px;margin-bottom:1.2rem;}
-.feat-title{font-size:20px;font-weight:700;margin-bottom:1rem;color:var(--ink);}
-.feat-text{font-size:14px;line-height:2;color:#555;font-weight:300;}
-.feat-tag{display:inline-block;font-family:'Nunito',sans-serif;font-size:10px;font-weight:700;background:var(--coral-lt);color:var(--coral);padding:3px 10px;border-radius:20px;margin-top:1rem;}
-
-/* ===== OARAI ===== */
-#oarai{background:var(--ocean-lt);}
-#oarai .section-en{color:var(--ocean);}
-.oarai-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-top:2rem;}
-.oarai-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;}
-.stat-box{background:var(--white);padding:1.5rem;border-radius:4px;text-align:center;}
-.stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--ocean);}
-.stat-label{font-size:12px;color:#777;margin-top:0.3rem;letter-spacing:0.1em;}
-.oarai-img{border-radius:4px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#0d1f2e;overflow:hidden;position:relative;}
+/* ===== STRENGTH ===== */
+#strength{background:var(--paper)}
+.str{display:grid;gap:28px;margin-top:44px}
+.str-item{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:340px}
+.str-item:nth-child(even) .str-photo{order:2}
+.str-photo{position:relative;background:#ddd}
+.str-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.str-photo .num{position:absolute;top:16px;left:16px;font-family:var(--num);font-weight:800;font-size:13px;letter-spacing:.15em;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:999px}
+.str-body{padding:40px 40px 36px;display:flex;flex-direction:column;justify-content:center}
+.str-body h3{font-family:var(--mincho);font-weight:800;font-size:clamp(22px,2.8vw,30px);line-height:1.4;margin-bottom:14px}
+.str-body p{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:13px;font-weight:700;background:var(--ice);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
+.chips span.hot{background:#fdece8;border-color:#f6c7bd;color:var(--red-dk)}
 
 /* ===== ITEMS ===== */
-#items{background:var(--cream);}
-#items .section-en{color:var(--coral);}
-.items-tabs{display:flex;gap:8px;margin-bottom:2.5rem;border-bottom:2px solid var(--sand-lt);padding-bottom:0;}
-.items-tab{font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;padding:10px 20px;border-radius:8px 8px 0 0;cursor:pointer;border:none;background:none;color:#888;transition:all 0.2s;}
-.items-tab.active{background:var(--coral-lt);color:var(--coral);border-bottom:2px solid var(--coral);margin-bottom:-2px;}
-.items-panel{display:none;}.items-panel.active{display:block;}
-.catch-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:-0.5rem 0 1.2rem;font-size:14px;color:var(--ink);}
-.catch-head b{font-size:16px;}
-.catch-head span{font-size:12px;color:#888;}
-.item-stock{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#1a6b5e;background:#e3f3ef;border-radius:999px;padding:1px 8px;vertical-align:middle;}
-.item-size{font-size:11px;color:#888;}
-.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
-.item-card{background:var(--white);border:1.5px solid #f0e8de;border-radius:12px;overflow:hidden;transition:transform 0.18s;}
-.item-card:hover{transform:translateY(-3px);}
-.item-card.new-card{border-color:#ffc3d0;}
-.item-img{height:90px;display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;}
-.item-img img{width:100%;height:100%;object-fit:cover;}
-.item-img.bg-o{background:#fff3e0;}.item-img.bg-p{background:#fff0f3;}.item-img.bg-b{background:#e0f7fa;}
-.item-body{padding:10px 12px 14px;}
-.item-new{font-family:'Nunito',sans-serif;font-size:9px;font-weight:900;background:var(--coral);color:#fff;padding:2px 8px;border-radius:10px;display:inline-block;margin-bottom:4px;}
-.item-name{font-size:13px;font-weight:700;margin-bottom:2px;color:var(--ink);}
-.item-origin{font-size:11px;color:#888;margin-bottom:6px;}
-.item-price{font-family:'Nunito',sans-serif;font-size:17px;font-weight:900;color:var(--coral);}
-.item-unit{font-size:10px;color:#999;margin-left:2px;}
+#items{background:var(--ice)}
+.items-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px}
+.items-tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:30px 0 22px;width:max-content;max-width:100%;overflow-x:auto}
+.items-tab{font-family:var(--goth);font-size:14px;font-weight:700;padding:9px 18px;border-radius:999px;border:0;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.items-tab.active{background:var(--sea);color:#fff}
+.items-panel{display:none}.items-panel.active{display:block}
+.catch-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 16px}
+.catch-head b{font-size:17px}
+.catch-head span{font-size:13px;color:var(--mute)}
+.catch-head .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#0a7a43;background:#dff6e9;border-radius:999px;padding:3px 10px}
+.catch-head .live i{width:7px;height:7px;border-radius:50%;background:#16b862}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.item-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--line);transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+.item-card:hover{transform:translateY(-4px);box-shadow:0 18px 30px -18px rgba(11,36,51,.35)}
+.item-img{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:48px;overflow:hidden;background:linear-gradient(160deg,#e8f1f5,#d6e6ee)}
+.item-img img{width:100%;height:100%;object-fit:cover}
+.item-body{padding:12px 14px 16px;display:flex;flex-direction:column;gap:2px;flex:1}
+.item-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.item-new{font-family:var(--num);font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--red);color:#fff;padding:2px 8px;border-radius:999px}
+.item-stock{font-size:11px;font-weight:900;color:#0a7a43;background:#dff6e9;border-radius:999px;padding:2px 8px}
+.item-name{font-size:16px;font-weight:900;line-height:1.4}
+.item-origin{font-size:12px;color:var(--mute)}
+.item-size{color:#8a979f}
+.item-price{font-family:var(--num);font-size:21px;font-weight:800;color:var(--red);margin-top:auto;padding-top:6px}
+.item-price.multi{font-size:15px;line-height:1.5}
+.item-unit{font-size:12px;color:var(--mute);margin-left:2px;font-family:var(--goth);font-weight:500}
+.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.market-item{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.market-fish{font-weight:900;font-size:14px}
+.market-range{font-family:var(--num);font-weight:800;font-size:17px;color:var(--sea2)}
+.market-sub{font-size:11px;color:var(--mute)}
+.items-note{font-size:12px;color:var(--mute);margin-top:16px}
+.items-cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:#fff;border:1px dashed #b9c6cd;border-radius:16px;padding:18px 22px}
+.items-cta p{flex:1;min-width:220px;font-weight:700}
 
-/* ===== MARKET ===== */
-.market-box{background:linear-gradient(135deg,#e0f7fa,#b2ebf2);border-radius:12px;padding:2rem;margin-top:2.5rem;}
-.market-note{font-family:'Nunito',sans-serif;font-size:12px;font-weight:700;color:#007a99;margin-bottom:1rem;}
-.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
-.market-item{background:#fff;border-radius:8px;padding:12px 14px;border:1px solid rgba(0,180,216,0.2);}
-.market-fish{font-size:13px;font-weight:700;color:#0077a8;margin-bottom:3px;}
-.market-range{font-family:'Nunito',sans-serif;font-size:15px;font-weight:900;color:#00587a;}
-.market-sub{font-size:10px;color:#0099cc;margin-top:2px;}
+/* ===== COST ===== */
+#cost{background:var(--paper)}
+.flow-cmp{display:grid;gap:18px;margin-top:40px}
+.route{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px 26px}
+.route.us{border:2px solid var(--red);box-shadow:0 20px 40px -28px rgba(226,72,44,.6)}
+.route h4{font-size:15px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.route h4 span{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--ice);color:var(--mute)}
+.route.us h4 span{background:var(--red);color:#fff}
+.steps{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.node{background:var(--ice);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px;white-space:nowrap}
+.route.us .node{background:#fff4f1;border-color:#f6c7bd}
+.route .node.end{background:var(--sea);color:#fff;border-color:var(--sea)}
+.arrow{color:#a8b4bb;font-weight:900}
+.route .note{font-size:13px;color:var(--mute);margin-top:12px}
+.save{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.save div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.save b{display:block;font-size:17px;font-weight:900;margin:8px 0 6px}
+.save p{font-size:14px;color:var(--mute)}
+.save .ic{width:44px;height:44px;border-radius:12px;background:#fdece8;display:grid;place-items:center}
+.save .ic svg{width:24px;height:24px;stroke:var(--red)}
 
-/* ===== ORDER ===== */
-#order{background:var(--ink);color:#fff;text-align:center;}
-#order .section-en{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,7vw,80px);font-weight:300;line-height:1;margin-bottom:0.4em;color:rgba(255,255,255,0.5);-webkit-text-stroke:1px rgba(255,255,255,0.3);}
-#order .section-ja{font-size:clamp(14px,1.8vw,18px);font-weight:300;letter-spacing:0.15em;color:rgba(255,255,255,0.7);margin-bottom:2.5rem;}
-.order-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);margin:3rem 0;}
-.step{background:var(--ink);padding:2rem 1.5rem;position:relative;}
-.step::after{content:'→';position:absolute;right:-16px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,0.2);font-size:20px;z-index:1;}
-.step:last-child::after{display:none;}
-.step-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--coral);opacity:0.7;}
-.step-icon{font-size:32px;margin:0.5rem 0;}
-.step-title{font-size:14px;font-weight:700;margin-bottom:0.5rem;color:rgba(255,255,255,0.95);}
-.step-text{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.8;}
+/* ===== LINE ===== */
+#line{background:#fff}
+.line-grid{display:grid;grid-template-columns:1fr 360px;gap:60px;align-items:center}
+.phone{width:320px;margin:0 auto;background:#111;border-radius:44px;padding:12px;box-shadow:0 40px 80px -40px rgba(11,36,51,.6)}
+.screen{background:#8cabd8;border-radius:34px;overflow:hidden}
+.screen-top{background:#2a3a55;color:#fff;font-size:13px;font-weight:700;padding:16px 18px 12px;display:flex;justify-content:space-between}
+.chat{padding:16px 12px 20px;display:flex;flex-direction:column;gap:10px;min-height:440px}
+.msg{max-width:78%;font-size:13px;line-height:1.6;padding:9px 12px;border-radius:16px;opacity:0;transform:translateY(8px);transition:all .45s ease}
+.msg.show{opacity:1;transform:none}
+.msg.me{align-self:flex-end;background:#85e249;border-bottom-right-radius:4px}
+.msg.fh{align-self:flex-start;background:#fff;border-bottom-left-radius:4px}
+.msg .who{display:block;font-size:10px;color:#6b7a85;font-weight:700}
+.msg.pic{padding:6px;background:#fff}
+.msg.pic .pg{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:180px}
+.msg.pic img{aspect-ratio:1;object-fit:cover;border-radius:8px}
+.line-points{list-style:none;display:grid;gap:14px;margin-top:26px}
+.line-points li{display:flex;gap:14px;align-items:flex-start}
+.line-points .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-family:var(--num);font-weight:800;display:grid;place-items:center;font-size:14px}
+.line-points b{display:block}
+.line-points small{color:var(--mute);font-size:14px}
+
+/* ===== FLOW ===== */
+#flow{background:var(--ice)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:40px;counter-reset:f}
+.flow div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 20px;position:relative}
+.flow div::before{counter-increment:f;content:'STEP ' counter(f);font-family:var(--num);font-size:11px;font-weight:800;letter-spacing:.15em;color:var(--red)}
+.flow b{display:block;font-size:17px;font-weight:900;margin:6px 0}
+.flow p{font-size:13px;color:var(--mute)}
+.flow .t{display:inline-block;margin-top:10px;font-family:var(--num);font-weight:800;font-size:12px;background:var(--sea);color:#fff;padding:3px 10px;border-radius:999px}
+
+/* ===== FAQ ===== */
+#faq{background:var(--paper)}
+.faq{max-width:780px;margin-top:32px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;font-weight:900;padding:18px 28px 18px 0;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:'Q';font-family:var(--num);color:var(--red);margin-right:10px}
+.faq summary::after{content:'+';position:absolute;right:0;top:14px;font-size:22px;color:var(--mute);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px 24px;color:var(--mute);font-size:15px}
 
 /* ===== CTA ===== */
-#cta{background:linear-gradient(135deg,var(--ocean) 0%,var(--teal) 100%);text-align:center;color:#fff;}
-#cta .section-en{color:rgba(255,255,255,0.15);}
-.cta-title{font-size:clamp(22px,3vw,32px);font-weight:300;letter-spacing:0.15em;margin-bottom:1rem;}
-.cta-text{font-size:15px;color:rgba(255,255,255,0.7);line-height:2;margin-bottom:2.5rem;}
-.cta-btn{display:inline-block;font-family:'Nunito',sans-serif;font-size:16px;font-weight:900;background:var(--white);color:var(--ocean);padding:16px 48px;border-radius:40px;text-decoration:none;transition:transform 0.2s,box-shadow 0.2s;}
-.cta-btn:hover{transform:translateY(-2px);}
-.cta-note{font-size:12px;color:rgba(255,255,255,0.4);margin-top:1rem;}
+#cta{position:relative;color:#fff;text-align:center;padding:120px 0;overflow:hidden;background:var(--sea)}
+#cta .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1601699006891-c27e05b161c9?w=1800&q=70&auto=format&fit=crop') center/cover;opacity:.35}
+#cta .wrap{position:relative}
+#cta .h2{margin-bottom:14px}
+#cta p{color:rgba(255,255,255,.85);margin-bottom:30px}
+#cta small{display:block;margin-top:16px;color:rgba(255,255,255,.65);font-size:13px}
 
-/* ===== CONTACT ===== */
-#contact{background:var(--cream);}
-#contact .section-en{color:var(--ink);}
-.contact-grid{display:grid;grid-template-columns:1fr;gap:60px;margin-top:2rem;max-width:600px;}
-.contact-info dt{font-family:'Nunito',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;color:var(--sand);text-transform:uppercase;margin-bottom:4px;margin-top:1.5rem;}
-.contact-info dd{font-size:15px;color:var(--ink);}
-.contact-info dd a{color:var(--ocean);text-decoration:none;}
-.contact-map{background:var(--sand-lt);border-radius:4px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;color:var(--sand);font-size:48px;}
+/* ===== CONTACT / FOOTER ===== */
+#contact{background:#fff;padding:72px 0}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact dl{display:grid;grid-template-columns:90px 1fr;gap:10px 16px;font-size:15px}
+.contact dt{color:var(--mute);font-weight:700;font-size:13px;padding-top:2px}
+.contact dd a{color:var(--sea2);font-weight:700}
+.tel-card{background:var(--ice);border-radius:18px;padding:26px}
+.tel-card a.tel{display:block;font-family:var(--num);font-weight:800;font-size:30px;text-decoration:none;color:var(--ink);margin:6px 0}
+.tel-card small{color:var(--mute)}
+footer{background:var(--sea);color:rgba(255,255,255,.6);padding:34px 0;font-size:12px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:rgba(255,255,255,.75)}
 
-/* ===== FOOTER ===== */
-footer{background:var(--ink);color:rgba(255,255,255,0.4);padding:2.5rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;}
-.footer-logo{font-family:'Cormorant Garamond',serif;font-size:18px;color:rgba(255,255,255,0.7);}
-.footer-links{display:flex;gap:1.5rem;}
-.footer-links a{font-family:'Nunito',sans-serif;font-size:12px;color:rgba(255,255,255,0.35);text-decoration:none;}
-.footer-copy{font-family:'Nunito',sans-serif;font-size:11px;}
+/* ===== MOBILE BAR ===== */
+.mbar{display:none}
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:768px){
-  .vision-layout,.oarai-layout,.contact-grid{grid-template-columns:1fr;}
-  .issue-grid,.features-grid,.order-steps{grid-template-columns:1fr;}
-  .step::after{display:none;}
-  .nav-links{display:none;}
-  .oarai-img{display:none;}
+@media(max-width:900px){
+  section{padding:72px 0}
+  .nav-links a:not(.nav-cta){display:none}
+  .hero-facts{grid-template-columns:1fr 1fr}
+  .hero-facts div:nth-child(2){border-right:0}
+  .hero-facts div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14);padding-bottom:4px}
+  .prob,.calc,.line-grid,.contact{grid-template-columns:1fr}
+  .prob-photo{aspect-ratio:16/11}
+  .str-item{grid-template-columns:1fr}
+  .str-item:nth-child(even) .str-photo{order:0}
+  .str-photo{aspect-ratio:16/10}
+  .str-body{padding:26px 22px 28px}
+  .save{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr 1fr}
+  .items-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 20px -10px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s}
+  .mbar.on{transform:none}
+  .mbar a{padding:13px 10px;font-size:15px}
+  footer{padding-bottom:100px}
+  .mbar .tel{background:var(--ice);color:var(--ink);border:1px solid var(--line)}
 }
-
-/* ===== ANIMATIONS ===== */
-.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
-.fade-in.visible{opacity:1;transform:none;}
+@media(max-width:520px){
+  .flow{grid-template-columns:1fr}
+  .hero-in{padding-bottom:48px}
+  .steps{gap:6px}.node{font-size:13px;padding:8px 10px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade,.msg{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <a href="#" class="nav-logo">
-      <div class="nav-logo-icon">🐟</div>
-      <span class="nav-logo-text">Fish Hack</span>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="logo" aria-label="Fish Hack トップへ">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-5 9-6 13-3l4-3v12l-4-3c-4 3-10 2-13-3z"/><circle cx="8" cy="11" r=".8" fill="#fff"/></svg></span>
+      <b>Fish Hack</b>
     </a>
     <div class="nav-links">
-      <a href="#vision">Vision</a>
-      <a href="#features">Features</a>
-      <a href="#oarai">大洗</a>
-      <a href="#items">アイテム</a>
-      <a href="#order">注文</a>
-      <a href="#contact">Contact</a>
+      <a href="#time">時間の計算</a>
+      <a href="#strength">3つの強み</a>
+      <a href="#items">今日の入荷</a>
+      <a href="#line">LINE注文</a>
+      <a href="#faq">よくある質問</a>
+      <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="nav-cta">無料で会員登録</a>
     </div>
-    <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" class="nav-cta">無料で会員登録</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-content">
-    <div class="hero-en fade-in">vision</div>
-    <p class="hero-ja fade-in">仕入れ・下処理の時間を減らし、料理人が料理に専念できる世界を</p>
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="氷の上に並ぶ新鮮な魚"></div>
+  <div class="wrap hero-in">
+    <a href="#items" class="hero-tag" id="heroTag" style="text-decoration:none;color:#fff"><i></i><span>大洗港から、毎日の水揚げ情報を更新中</span></a>
+    <h1>仕入れに、<br>もう<em>朝</em>を使わない。</h1>
+    <p class="sub">大洗港で水揚げされた地魚を、三枚おろし・フィレ・グラム指定で。<br>14時までの注文で即日発送、翌朝あなたの厨房へ届きます。</p>
+    <div class="hero-btns">
+      <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="btn btn-red">無料で会員登録する →</a>
+      <a href="#items" class="btn btn-ghost">今日の入荷を見る</a>
+    </div>
+    <div class="hero-facts">
+      <div><b>0<small>円</small></b><span>初期費用・月会費</span></div>
+      <div><b>14<small>時</small></b><span>注文締切（即日発送）</span></div>
+      <div><b>翌朝</b><span>厨房にお届け</span></div>
+      <div><b>g<small>単位</small></b><span>カット・グラム指定</span></div>
+    </div>
   </div>
-  <div class="hero-scroll">
-    <div class="hero-scroll-line"></div>
-    <span>SCROLL</span>
-  </div>
-</section>
+</header>
 
-<!-- VISION -->
-<section id="vision">
-  <div class="inner">
-    <div class="vision-layout">
-      <div class="vision-text fade-in">
-        <div class="section-en">Vision</div>
-        <p class="section-ja">Fish Hackが目指す世界</p>
-        <div class="vision-accent"></div>
-        <p class="section-body">料理人は早朝から仕入れと仕込み、ランチから夜の営業まで休む間もなく時間に追われています。良いお店ほど自分の目で見て新鮮な魚介類を仕入れたいと願い、忙しい合間を縫って市場に足を運び、魚を調達しています。1回の仕入れには2〜3時間かかります。<br><br>Fish Hackでは料理人が料理に専念できるお時間の創出と、高鮮度の地魚を提供させていただきます。</p>
-      </div>
-      <div class="vision-img fade-in">
-        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
-          <defs>
-            <linearGradient id="vg1" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#0a2a3a"/>
-              <stop offset="60%" stop-color="#0d4a5e"/>
-              <stop offset="100%" stop-color="#0f7c6e"/>
-            </linearGradient>
-            <linearGradient id="vg2" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="rgba(15,124,110,0.6)"/>
-              <stop offset="100%" stop-color="rgba(15,124,110,0.1)"/>
-            </linearGradient>
-          </defs>
-          <rect width="480" height="360" fill="url(#vg1)"/>
-          <!-- 遠景の山・陸地 -->
-          <path d="M0,180 Q60,150 120,165 Q180,140 240,155 Q300,145 360,160 Q420,150 480,165 L480,360 L0,360 Z" fill="rgba(10,30,45,0.6)"/>
-          <!-- 海面 -->
-          <path d="M0,220 Q40,210 80,220 Q120,230 160,220 Q200,210 240,220 Q280,230 320,220 Q360,210 400,220 Q440,230 480,220 L480,360 L0,360 Z" fill="url(#vg2)"/>
-          <!-- 波 -->
-          <path d="M0,240 Q30,232 60,240 Q90,248 120,240 Q150,232 180,240 Q210,248 240,240 Q270,232 300,240 Q330,248 360,240 Q390,232 420,240 Q450,248 480,240" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
-          <path d="M0,258 Q40,250 80,258 Q120,266 160,258 Q200,250 240,258 Q280,266 320,258 Q360,250 400,258 Q440,266 480,258" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
-          <!-- 船のシルエット -->
-          <g transform="translate(240,185)">
-            <!-- 船体 -->
-            <path d="M-60,20 L60,20 L50,35 L-50,35 Z" fill="rgba(200,180,154,0.5)"/>
-            <!-- マスト -->
-            <line x1="0" y1="20" x2="0" y2="-40" stroke="rgba(200,180,154,0.6)" stroke-width="1.5"/>
-            <!-- 帆 -->
-            <path d="M0,-38 L30,0 L0,0 Z" fill="rgba(200,180,154,0.25)"/>
-            <path d="M0,-38 L-22,0 L0,0 Z" fill="rgba(200,180,154,0.15)"/>
-            <!-- 横帆 -->
-            <line x1="-18" y1="-20" x2="22" y2="-20" stroke="rgba(200,180,154,0.4)" stroke-width="1"/>
-          </g>
-          <!-- 星 -->
-          <circle cx="80" cy="40" r="1" fill="rgba(255,255,255,0.5)"/>
-          <circle cx="160" cy="25" r="1.5" fill="rgba(255,255,255,0.6)"/>
-          <circle cx="320" cy="50" r="1" fill="rgba(255,255,255,0.4)"/>
-          <circle cx="400" cy="30" r="1.5" fill="rgba(255,255,255,0.5)"/>
-          <circle cx="60" cy="70" r="1" fill="rgba(255,255,255,0.3)"/>
-          <circle cx="440" cy="55" r="1" fill="rgba(255,255,255,0.4)"/>
-          <!-- テキスト -->
-          <text x="240" y="330" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" letter-spacing="5" fill="rgba(200,180,154,0.4)">OARAI · IBARAKI</text>
-          <!-- コーナー -->
-          <line x1="20" y1="20" x2="44" y2="20" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="20" y1="20" x2="20" y2="44" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="460" y1="20" x2="436" y2="20" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="460" y1="20" x2="460" y2="44" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="20" y1="340" x2="44" y2="340" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="20" y1="340" x2="20" y2="316" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="460" y1="340" x2="436" y2="340" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-          <line x1="460" y1="340" x2="460" y2="316" stroke="rgba(200,180,154,0.35)" stroke-width="1"/>
-        </svg>
-      </div>
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap prob">
+    <div class="prob-photo fade">
+      <img src="https://images.unsplash.com/photo-1755589299407-027a55c43040?w=1000&q=72&auto=format&fit=crop" alt="営業中の厨房で調理する料理人" loading="lazy">
+      <div class="clock"><b>2〜3<small style="font-size:16px">時間</small></b><span>市場への仕入れ 1回あたり</span></div>
+    </div>
+    <div class="fade">
+      <p class="eyebrow">Problem</p>
+      <h2 class="h2">いい魚を仕入れたい。<br>でも、その時間がない。</h2>
+      <p class="lead">良いお店ほど、自分の目で選んだ魚を使いたい。だから早朝に市場へ行き、戻ってウロコを引き、内臓を出して、ようやく仕込みが始まります。</p>
+      <ul class="prob-list">
+        <li><span class="ic">1</span><div><b>市場への往復と目利きで、朝がなくなる</b><small>1回の仕入れに2〜3時間。休みの日まで市場に行くことも。</small></div></li>
+        <li><span class="ic">2</span><div><b>下処理に人手と時間がかかる</b><small>ウロコ・内臓・骨の処理と、その後の掃除やゴミ出しまで。</small></div></li>
+        <li><span class="ic">3</span><div><b>使い切れない部分がロスになる</b><small>1尾まるごと買うと、必要な部位以外が残りがちです。</small></div></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<!-- ISSUE -->
-<section id="issue">
-  <div class="inner">
-    <div class="fade-in">
-      <div class="section-en">Issue</div>
-      <p class="section-ja">料理人が抱える課題</p>
-    </div>
-    <div class="issue-grid">
-      <div class="issue-card fade-in">
-        <div class="issue-num">01</div>
-        <div class="issue-title">仕入れに時間がかかる</div>
-        <p class="issue-text">1回の仕入れに2〜3時間。早朝から市場へ出向き、魚を選び、持ち帰る時間は調理の時間を奪います。</p>
-      </div>
-      <div class="issue-card fade-in">
-        <div class="issue-num">02</div>
-        <div class="issue-title">下処理の人件費・食材ロス</div>
-        <p class="issue-text">仕込みと調理の手間が重なり、食材ロスや人件費の増大につながります。</p>
-      </div>
-      <div class="issue-card fade-in">
-        <div class="issue-num">03</div>
-        <div class="issue-title">鮮度の不安定さ</div>
-        <p class="issue-text">市場経由では産地から時間がかかり、鮮度にばらつきが生じます。最高の状態で提供したくても限界があります。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FEATURES -->
-<section id="features">
-  <div class="inner">
-    <div class="fade-in">
-      <div class="section-en">Features</div>
-      <p class="section-ja">Fish Hackの3つの強み</p>
-    </div>
-    <div class="features-grid">
-      <div class="feat-card fade-in">
-        <div class="feat-icon">🎣</div>
-        <div class="feat-title">高鮮度の地魚<br>オーダーメイド</div>
-        <p class="feat-text">高鮮度の地魚をオーダーメイドでお届けします。仕込みや調理の手間を削減し、食材ロスや人件費を効率よく削減可能です。3枚おろしやフィレ、グラム指定のカット等ご要望に応対します。</p>
-        <span class="feat-tag">オーダーメイド対応</span>
-      </div>
-      <div class="feat-card fade-in">
-        <div class="feat-icon">⚡</div>
-        <div class="feat-title">丁寧仕立<br>放血神経締め</div>
-        <p class="feat-text">大洗港で水揚げされた地魚を最速で下処理します。「放血神経締め」にて魚介の鮮度と旨みのポテンシャルを最大限に高めます。</p>
-        <span class="feat-tag">鮮度最大化</span>
-      </div>
-      <div class="feat-card fade-in">
-        <div class="feat-icon">📱</div>
-        <div class="feat-title">スマホで<br>カンタン注文</div>
-        <p class="feat-text">スマホから簡単に注文できます。14時までのご注文で即日発送いたします。忙しい料理人の方でも手軽にご利用いただけます。</p>
-        <span class="feat-tag">14時〆即日発送</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- OARAI -->
-<section id="oarai">
-  <div class="inner">
-    <div class="oarai-layout">
-      <div class="fade-in">
-        <div class="section-en">Oarai</div>
-        <p class="section-ja">大洗の地魚を</p>
-        <p class="section-body">大洗港は大きな河川が流れ込み、とても身質の良い魚介類が水揚げされます。さらに暖流と寒流がぶつかる海域で魚種の豊富さも魅力の一つとなっております。</p>
-        <div class="oarai-stats">
-          <div class="stat-box">
-            <div class="stat-num">20<small style="font-size:20px">+</small></div>
-            <div class="stat-label">取扱魚種</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">即日</div>
-            <div class="stat-label">発送対応</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">0</div>
-            <div class="stat-label">初期費用</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-num">14<small style="font-size:14px">時〆</small></div>
-            <div class="stat-label">注文締切</div>
-          </div>
+<!-- TIME CALC -->
+<section id="time">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#ff9c86">Time</p>
+    <h2 class="h2">あなたのお店は、<br>仕入れに何時間使っていますか？</h2>
+    <p class="lead">つまみを動かすと、市場通いと下処理にかかっている時間を計算します。Fish Hackに任せると、この時間をまるごと料理と接客に回せます。</p>
+    <div class="calc">
+      <div class="calc-in fade">
+        <div class="field">
+          <label for="cDays">市場に行く回数（1週間）<output id="oDays">3回</output></label>
+          <input type="range" id="cDays" min="1" max="7" value="3">
+        </div>
+        <div class="field">
+          <label for="cHours">1回の仕入れにかかる時間<output id="oHours">2.5時間</output></label>
+          <input type="range" id="cHours" min="0.5" max="4" step="0.5" value="2.5">
+          <div class="hint">移動・目利き・積み込みを含めた時間です。</div>
+        </div>
+        <div class="field">
+          <label for="cPrep">魚の下処理（1日あたり）<output id="oPrep">40分</output></label>
+          <input type="range" id="cPrep" min="0" max="120" step="10" value="40">
+        </div>
+        <div class="field">
+          <label for="cWage">その作業をする人の時給<output id="oWage">1,500円</output></label>
+          <input type="range" id="cWage" min="1000" max="4000" step="100" value="1500">
+          <div class="hint">オーナーシェフの場合は、ご自身の時間の価値で考えてみてください。</div>
         </div>
       </div>
-      <div class="oarai-img fade-in">
-        <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
-          <defs>
-            <linearGradient id="og1" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#0a2235"/>
-              <stop offset="100%" stop-color="#0d3a52"/>
-            </linearGradient>
-          </defs>
-          <rect width="400" height="400" fill="url(#og1)"/>
-          <!-- 大きな魚シルエット -->
-          <g transform="translate(200,185)">
-            <ellipse cx="0" cy="0" rx="110" ry="48" fill="rgba(200,180,154,0.1)" stroke="rgba(200,180,154,0.55)" stroke-width="1.2"/>
-            <path d="M110,0 L148,-36 L138,0 L148,36 Z" fill="none" stroke="rgba(200,180,154,0.55)" stroke-width="1.2" stroke-linejoin="round"/>
-            <circle cx="-68" cy="-10" r="9" fill="none" stroke="rgba(200,180,154,0.55)" stroke-width="1.2"/>
-            <circle cx="-68" cy="-10" r="4" fill="rgba(200,180,154,0.3)"/>
-            <path d="M-20,-48 L0,-88 L40,-48" fill="none" stroke="rgba(200,180,154,0.3)" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M20,48 L30,72 L50,48" fill="none" stroke="rgba(200,180,154,0.3)" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M-50,-36 Q-44,0 -50,36" fill="none" stroke="rgba(200,180,154,0.25)" stroke-width="1.2"/>
-            <path d="M-30,-24 Q-18,-36 -6,-24 Q6,-36 18,-24 Q30,-36 42,-24 Q54,-36 66,-24" fill="none" stroke="rgba(200,180,154,0.15)" stroke-width="1"/>
-            <path d="M-40,-6 Q-28,-18 -16,-6 Q-4,-18 8,-6 Q20,-18 32,-6 Q44,-18 56,-6 Q68,-18 80,-6" fill="none" stroke="rgba(200,180,154,0.15)" stroke-width="1"/>
-          </g>
-          <!-- 小魚群 -->
-          <g opacity="0.5">
-            <ellipse cx="78" cy="85" rx="14" ry="6" fill="none" stroke="rgba(200,180,154,0.6)" stroke-width="1"/>
-            <path d="M92,85 L100,79 L97,85 L100,91 Z" fill="none" stroke="rgba(200,180,154,0.6)" stroke-width="1"/>
-            <ellipse cx="108" cy="70" rx="12" ry="5" fill="none" stroke="rgba(200,180,154,0.5)" stroke-width="1"/>
-            <path d="M120,70 L127,65 L125,70 L127,75 Z" fill="none" stroke="rgba(200,180,154,0.5)" stroke-width="1"/>
-            <ellipse cx="136" cy="83" rx="10" ry="4" fill="none" stroke="rgba(200,180,154,0.4)" stroke-width="1"/>
-            <path d="M146,83 L152,78 L150,83 L152,88 Z" fill="none" stroke="rgba(200,180,154,0.4)" stroke-width="1"/>
-          </g>
-          <!-- 波紋 -->
-          <ellipse cx="200" cy="320" rx="140" ry="18" fill="none" stroke="rgba(200,180,154,0.1)" stroke-width="1"/>
-          <ellipse cx="200" cy="332" rx="105" ry="12" fill="none" stroke="rgba(200,180,154,0.07)" stroke-width="1"/>
-          <text x="200" y="368" text-anchor="middle" font-family="'DM Mono',monospace" font-size="9" letter-spacing="5" fill="rgba(200,180,154,0.3)">FRESH · LOCAL · DIRECT</text>
-          <line x1="16" y1="16" x2="40" y2="16" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="16" y1="16" x2="16" y2="40" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="384" y1="16" x2="360" y2="16" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="384" y1="16" x2="384" y2="40" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="16" y1="384" x2="40" y2="384" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="16" y1="384" x2="16" y2="360" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="384" y1="384" x2="360" y2="384" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-          <line x1="384" y1="384" x2="384" y2="360" stroke="rgba(200,180,154,0.25)" stroke-width="1"/>
-        </svg>
+      <div class="calc-out fade">
+        <p class="cap">1か月に仕入れと下処理で使っている時間</p>
+        <div class="big"><span id="rMonth">0</span><small>時間 / 月</small></div>
+        <div class="calc-rows">
+          <div><span>1年にすると</span><b id="rYear">0時間</b></div>
+          <div><span>8時間労働に換算すると</span><b id="rDaysOff">0日分 / 年</b></div>
+          <div><span>人件費に換算すると</span><b id="rYen">0円 / 月</b></div>
+        </div>
+        <p class="calc-note">※1か月を4.3週、営業日を週5日として計算した目安です。下処理の時間がすべてなくなるとは限りません。</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTH -->
+<section id="strength">
+  <div class="wrap">
+    <p class="eyebrow">Why Fish Hack</p>
+    <h2 class="h2">選ばれている、3つの理由。</h2>
+    <p class="lead">全国の産地から何でも選べる仕入れサービスとはちがい、Fish Hackは大洗港ひとつに絞っています。そのぶん、水揚げから発送までが短く、届いた日にそのまま使える状態でお送りします。</p>
+    <div class="str">
+      <article class="str-item fade">
+        <div class="str-photo"><img src="https://images.unsplash.com/photo-1797118611363-f1972d282f02?w=1100&q=72&auto=format&fit=crop" alt="魚をおろしている手元" loading="lazy"><span class="num">01</span></div>
+        <div class="str-body">
+          <h3>さばいてから届けるので、<br>届いたらすぐ仕込める。</h3>
+          <p>三枚おろし、フィレ、柵どり、グラム指定のカットまで、ご要望に合わせて下処理してお届けします。ウロコや内臓の処理、そのあとの掃除やゴミ出しが要らなくなり、必要な分だけ仕入れられるのでロスも減ります。</p>
+          <div class="chips"><span class="hot">三枚おろし</span><span class="hot">フィレ</span><span>柵どり</span><span>グラム指定</span><span>丸のままもOK</span></div>
+        </div>
+      </article>
+      <article class="str-item fade">
+        <div class="str-photo"><img src="https://images.unsplash.com/photo-1601699006891-c27e05b161c9?w=1100&q=72&auto=format&fit=crop" alt="漁船が並ぶ漁港" loading="lazy"><span class="num">02</span></div>
+        <div class="str-body">
+          <h3>大洗港の水揚げを、<br>放血・神経締めで最速処理。</h3>
+          <p>大洗港は大きな川が流れ込み、暖流と寒流がぶつかる海。身質がよく、魚種も豊富です。水揚げされた地魚をすぐに放血・神経締めし、鮮度と旨みを落とさずに発送します。</p>
+          <div class="chips"><span class="hot">放血神経締め</span><span>大洗港直送</span><span>取扱20魚種以上</span><span>14時締切 即日発送</span></div>
+        </div>
+      </article>
+      <article class="str-item fade">
+        <div class="str-photo"><img src="https://images.unsplash.com/photo-1711991022613-63df8929f311?w=1100&q=72&auto=format&fit=crop" alt="魚を切りつける料理人" loading="lazy"><span class="num">03</span></div>
+        <div class="str-body">
+          <h3>運営しているのは、<br>大洗の海鮮料理店です。</h3>
+          <p>Fish Hackは、明治40年（1907年）から続く大洗の海鮮和食「えんやどっと丸」を営む会社が運営しています。魚をさばくのは、毎日お客様に魚を出している自店の厨房です。「この料理ならこの切り方」という料理人どうしの相談も、気軽にどうぞ。</p>
+          <div class="chips"><span class="hot">料理人目線の下処理</span><span>使い方の相談OK</span><span>担当者と直接やりとり</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- ITEMS -->
 <section id="items">
-  <div class="inner">
-    <div class="fade-in">
-      <div class="section-en">Items</div>
-      <p class="section-ja">アイテム・価格相場</p>
+  <div class="wrap">
+    <div class="items-head">
+      <div>
+        <p class="eyebrow">Today's catch</p>
+        <h2 class="h2" style="margin-bottom:.2em">今日の入荷と価格</h2>
+        <p class="lead">取引先さまへのLINE配信と同じ情報を、自動でここに載せています。数に限りがあります。</p>
+      </div>
     </div>
-    <div class="items-tabs">
-      <button class="items-tab active" onclick="switchItemTab('new')">🆕 新着アイテム</button>
-      <button class="items-tab" onclick="switchItemTab('all')">📦 アイテム一覧</button>
-      <button class="items-tab" onclick="switchItemTab('market')">💴 価格相場</button>
+    <div class="items-tabs" role="tablist">
+      <button class="items-tab active" onclick="switchItemTab('new')">今日の入荷</button>
+      <button class="items-tab" onclick="switchItemTab('all')">取扱アイテム</button>
+      <button class="items-tab" onclick="switchItemTab('market')">価格の目安</button>
     </div>
-
-    <!-- 新着 -->
     <div class="items-panel active" id="tab-new">
       <div class="catch-head" id="catch-head" style="display:none"></div>
       <div class="items-grid" id="grid-new"></div>
     </div>
-
-    <!-- 一覧 -->
-    <div class="items-panel" id="tab-all">
-      <div class="items-grid" id="grid-all"></div>
-    </div>
-
-    <!-- 相場 -->
+    <div class="items-panel" id="tab-all"><div class="items-grid" id="grid-all"></div></div>
     <div class="items-panel" id="tab-market">
-      <div class="market-box">
-        <p class="market-note">※ 仕入れ状況により変動あり　随時更新</p>
-        <div class="market-grid" id="grid-market"></div>
-      </div>
-      <p style="font-size:11px;color:#999;margin-top:10px;padding:6px 12px;background:#f5f0ea;border-radius:6px;">価格はすべて目安です。数量・時期・産地により変わります。詳細はお問い合わせください。</p>
+      <div class="market-grid" id="grid-market"></div>
+      <p class="items-note">価格はすべて目安です。数量・時期・産地により変わります。詳しくはお問い合わせください。</p>
+    </div>
+    <div class="items-cta">
+      <p>会員になると、この入荷情報がLINEに届きます。気になる魚は、そのまま返信するだけで注文できます。</p>
+      <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="btn btn-red" style="padding:13px 24px;font-size:15px">無料で会員登録</a>
     </div>
   </div>
 </section>
 
-<!-- ORDER -->
-<section id="order">
-  <div class="inner">
-    <div class="fade-in" style="text-align:center;">
-      <div class="section-en">Order</div>
-      <p class="section-ja" style="color:rgba(255,255,255,0.4);">ご注文の流れ</p>
+<!-- COST -->
+<section id="cost">
+  <div class="wrap">
+    <p class="eyebrow">Smart cost</p>
+    <h2 class="h2">産地から直接だから、<br>ムダなく仕入れられる。</h2>
+    <p class="lead">魚は、いくつもの市場や業者を通って飲食店に届くのが一般的です。Fish Hackは、大洗港で仕入れた魚を自分たちでさばき、そのままお店へ送ります。</p>
+    <div class="flow-cmp">
+      <div class="route fade">
+        <h4><span>一般的な流れ</span>市場を通して仕入れる場合</h4>
+        <div class="steps"><span class="node">漁師</span><span class="arrow">→</span><span class="node">産地の市場</span><span class="arrow">→</span><span class="node">都市の市場</span><span class="arrow">→</span><span class="node">仲卸</span><span class="arrow">→</span><span class="node end">飲食店</span></div>
+        <p class="note">市場で選び、持ち帰り、お店で下処理をします。</p>
+      </div>
+      <div class="route us fade">
+        <h4><span>Fish Hack</span>大洗港からまっすぐ届く</h4>
+        <div class="steps"><span class="node">漁師</span><span class="arrow">→</span><span class="node">大洗港</span><span class="arrow">→</span><span class="node">Fish Hack（下処理）</span><span class="arrow">→</span><span class="node end">飲食店</span></div>
+        <p class="note">間に入る業者が少ないので、鮮度を保ったまま、翌朝にはお店に届きます。</p>
+      </div>
     </div>
-    <div class="order-steps">
-      <div class="step fade-in">
-        <div class="step-num">01</div>
-        <div class="step-icon">📝</div>
-        <div class="step-title">会員登録</div>
-        <p class="step-text">無料で会員登録。初期費用・月会費なし。</p>
+    <div class="save">
+      <div class="fade"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>時間が浮く</b><p>市場通いと下処理の時間を、料理と接客、お店づくりに使えます。</p></div>
+      <div class="fade"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><b>ロスとゴミが減る</b><p>必要な部位をグラムで注文できるので、使わない部分の仕入れと廃棄が減ります。</p></div>
+      <div class="fade"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/></svg></span><b>固定費がかからない</b><p>初期費用も月会費も0円。注文した分だけのお支払いです。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LINE -->
+<section id="line">
+  <div class="wrap line-grid">
+    <div class="fade">
+      <p class="eyebrow" style="color:#05a548">LINE order</p>
+      <h2 class="h2">注文は、いつものLINEで<br>送るだけ。</h2>
+      <p class="lead">新しいアプリを入れる必要も、慣れない発注画面もありません。ふだん使っているLINEに、話すように送ってください。</p>
+      <ul class="line-points">
+        <li><span class="n">1</span><div><b>入荷情報と写真が届く</b><small>水揚げのある日は、その日の魚を写真と価格つきで配信します。</small></div></li>
+        <li><span class="n">2</span><div><b>「ヒラメ2kg、三枚で」と返信</b><small>決まった書き方はありません。切り方やグラム数もそのまま書いてください。</small></div></li>
+        <li><span class="n">3</span><div><b>受け付けたらすぐに返信</b><small>注文が届いたことがすぐわかるので、安心して仕込みに戻れます。</small></div></li>
+      </ul>
+    </div>
+    <div class="phone fade" aria-hidden="true">
+      <div class="screen">
+        <div class="screen-top"><span>‹ Fish Hack</span><span>≡</span></div>
+        <div class="chat" id="chat">
+          <div class="msg fh"><span class="who">Fish Hack</span>おはようございます。本日の水揚げです🐟<br>○活ヒラメ 大洗産 2kgup ¥4,200/kg<br>○活マダイ 大洗産 ¥2,600/kg<br>○活マガキ 宮城県産 ¥380/個</div>
+          <div class="msg fh pic"><div class="pg"><img src="img/kaki.jpg" alt=""><img src="img/hamaguri-box.jpg" alt=""><img src="img/tako.jpg" alt=""><img src="img/uni.jpg" alt=""></div></div>
+          <div class="msg me">ヒラメ2kg、三枚おろしで。<br>カキも20個お願いします！</div>
+          <div class="msg fh"><span class="who">Fish Hack</span>ご注文ありがとうございます。<br>本日発送、明日の朝お届けします。</div>
+        </div>
       </div>
-      <div class="step fade-in">
-        <div class="step-num">02</div>
-        <div class="step-icon">📱</div>
-        <div class="step-title">スマホで注文</div>
-        <p class="step-text">魚種・カット方法・グラム数を指定して注文。</p>
-      </div>
-      <div class="step fade-in">
-        <div class="step-num">03</div>
-        <div class="step-icon">⚡</div>
-        <div class="step-title">14時〆 即日処理</div>
-        <p class="step-text">大洗港で水揚げ後、最速で下処理・梱包。</p>
-      </div>
-      <div class="step fade-in">
-        <div class="step-num">04</div>
-        <div class="step-icon">🚚</div>
-        <div class="step-title">翌朝お届け</div>
-        <p class="step-text">高鮮度のまま直接お届け。仕込み不要で調理へ。</p>
-      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section id="flow">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 class="h2">はじめるまでの流れ</h2>
+    <div class="flow">
+      <div class="fade"><b>無料で会員登録</b><p>フォームにお店の情報を入力します。初期費用・月会費はかかりません。</p><span class="t">無料</span></div>
+      <div class="fade"><b>LINEでつながる</b><p>お店専用のLINEグループをつくり、入荷情報をお届けします。</p><span class="t">登録後すぐ</span></div>
+      <div class="fade"><b>LINEで注文</b><p>魚種・切り方・グラム数を送るだけ。14時までのご注文は当日発送します。</p><span class="t">14:00 締切</span></div>
+      <div class="fade"><b>翌朝、厨房に到着</b><p>下処理済みなので、届いたらそのまま仕込みと調理に入れます。</p><span class="t">翌朝着</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="h2">よくある質問</h2>
+    <div class="faq">
+      <details><summary>会費や初期費用はかかりますか？</summary><p>かかりません。初期費用・月会費ともに0円で、ご注文いただいた分だけのお支払いです。</p></details>
+      <details><summary>注文の締め切りは何時ですか？</summary><p>14時までのご注文は当日に発送し、翌朝のお届けです。お届けにかかる日数は地域によって変わりますので、会員登録の際にご確認ください。</p></details>
+      <details><summary>どんな切り方に対応していますか？</summary><p>三枚おろし、フィレ、柵どり、グラム指定のカットなどに対応しています。丸のままでのお届けもできます。料理に合わせた切り方のご相談もお気軽にどうぞ。</p></details>
+      <details><summary>どんな魚が買えますか？</summary><p>大洗港で水揚げされる地魚を中心に、20種類以上を扱っています。その日の水揚げによって変わるので、LINEでお届けする入荷情報と、このページの「今日の入荷」をご覧ください。</p></details>
+      <details><summary>欲しい魚を前もって頼めますか？</summary><p>はい、LINEでご相談ください。水揚げの状況を見ながら、ご希望に近い魚をご用意します。</p></details>
+      <details><summary>配送エリアと送料を知りたいです。</summary><p>お店の場所によって変わります。お電話かメールでお問い合わせいただくか、会員登録の際にお知らせください。</p></details>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
 <section id="cta">
-  <div class="inner" style="text-align:center;">
-    <div class="section-en fade-in">Join</div>
-    <p class="cta-title fade-in">今すぐ始める</p>
-    <p class="cta-text fade-in">無料会員登録で、大洗の高鮮度地魚を<br>あなたのキッチンへ。</p>
-    <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" class="cta-btn fade-in">無料で会員登録する</a>
-    <p class="cta-note fade-in">初期費用・月会費なし　14時までのご注文で即日発送</p>
+  <div class="bg"></div>
+  <div class="wrap">
+    <p class="eyebrow" style="color:#ffb3a3">Join</p>
+    <h2 class="h2">明日の朝は、<br>仕込みから始めよう。</h2>
+    <p>会員登録は無料です。登録後、LINEで入荷情報をお届けします。</p>
+    <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="btn btn-red" style="font-size:17px;padding:18px 40px">無料で会員登録する →</a>
+    <small>初期費用・月会費0円 ／ 14時までのご注文で即日発送</small>
   </div>
 </section>
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="inner">
-    <div class="fade-in">
-      <div class="section-en">Contact</div>
-      <p class="section-ja">お問い合わせ</p>
-    </div>
-    <div class="contact-grid">
-      <dl class="contact-info fade-in">
-        <dt>Company</dt>
-        <dd>株式会社 One Table Design</dd>
-        <dt>Address</dt>
-        <dd>〒311-1301<br>茨城県東茨城郡大洗町港中央9-4</dd>
-        <dt>TEL</dt>
-        <dd><a href="tel:0292672278">029-267-2278</a></dd>
-        <dt>Mail</dt>
-        <dd><a href="mailto:epw.ds0626@gmail.com?subject=【Fish Hack】お問い合わせ">epw.ds0626@gmail.com</a></dd>
-        <dt>Web</dt>
-        <dd><a href="https://epwds0626-oss.github.io/onetable-design/" target="_blank">One Table Design</a></dd>
+  <div class="wrap contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2 class="h2" style="font-size:28px">お問い合わせ</h2>
+      <dl>
+        <dt>運営会社</dt><dd>株式会社 One Table Design</dd>
+        <dt>所在地</dt><dd>〒311-1301 茨城県東茨城郡大洗町港中央9-4</dd>
+        <dt>メール</dt><dd><a href="mailto:epw.ds0626@gmail.com?subject=【Fish Hack】お問い合わせ">epw.ds0626@gmail.com</a></dd>
+        <dt>会社サイト</dt><dd><a href="https://epwds0626-oss.github.io/onetable-design/" target="_blank" rel="noopener">One Table Design</a></dd>
       </dl>
+    </div>
+    <div class="tel-card">
+      <small>お電話でのご相談</small>
+      <a class="tel" href="tel:0292672278">029-267-2278</a>
+      <small>切り方や配送のご相談もお気軽にどうぞ。</small>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <div class="footer-logo">Fish Hack</div>
-  <div class="footer-links">
-    <a href="#vision">Vision</a>
-    <a href="#features">Features</a>
-    <a href="#items">Items</a>
-    <a href="#order">Order</a>
-    <a href="https://epwds0626-oss.github.io/onetable-design/" target="_blank">One Table Design</a>
+  <div class="wrap">
+    <span>© 2025 Fish Hack / One Table Design</span>
+    <span>写真の一部：<a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>（イメージ）</span>
   </div>
-  <div class="footer-copy">© 2025 Fish Hack / One Table Design</div>
 </footer>
+
+<div class="mbar" id="mbar">
+  <a href="tel:0292672278" class="btn tel">電話する</a>
+  <a href="https://form.run/@epw-ds--JkOsbf37iRHApb0uipPi" target="_blank" rel="noopener" class="btn btn-red">無料で会員登録</a>
+</div>
 
 <script>
 // ===== GAS URL（スプレッドシート連携） =====
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbynDGIjFjzalX-sxUkL0ak_Q2zVt0ViXWxYVtECRgFLH37oJk5r-pHX9eINd0St0r4F/exec';
-const bgCycle = ['bg-o','bg-p','bg-b'];
-
-function makeCard(it, i, isNew){
-  const bg = it.bg || bgCycle[i%3];
-  const img = it.image
-    ? `<img src="${it.image}" style="width:100%;height:100%;object-fit:cover;">`
-    : `<span style="font-size:38px;">🐟</span>`;
-  return `<div class="item-card${isNew?' new-card':''}">
-    <div class="item-img ${bg}">${img}</div>
-    <div class="item-body">
-      ${isNew?'<span class="item-new">NEW</span>':''}
-      <p class="item-name">${it.name}</p>
-      <p class="item-origin">${it.origin}</p>
-      <span class="item-price">${it.price}</span><span class="item-unit">${it.unit}</span>
-    </div>
-  </div>`;
-}
-
 // ===== LINE配信の「水揚げ情報」（LINE自動返信のGASが保存）=====
-// 3日以内の配信があれば新着アイテムに出す。なければスプレッドシートの新着を出す。
-const CATCH_URL = 'https://script.google.com/macros/s/AKfycbz6ACEIdFHhEbGJyC-A7J35h6-aAJCsGnq2VWJz8pP1m3k4sGyWRAhgyGLcYdgtLqHJ/exec?catch=1';   // LINE自動返信GASのウェブアプリ（水揚げ情報）
+const CATCH_URL = 'https://script.google.com/macros/s/AKfycbz6ACEIdFHhEbGJyC-A7J35h6-aAJCsGnq2VWJz8pP1m3k4sGyWRAhgyGLcYdgtLqHJ/exec?catch=1';
 const CATCH_DAYS = 3;
 let catchData = null, sheetData = null;
 const kana = s => String(s||'').replace(/[\u3041-\u3096]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
@@ -563,24 +581,31 @@ const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':
 function catchEmoji(n){ n=kana(n);
   if(/カニ|ガニ/.test(n))return '🦀'; if(/カキ|ガキ/.test(n))return '🦪'; if(/ハマグリ|シジミ|貝|アサリ/.test(n))return '🐚';
   if(/タコ|蛸/.test(n))return '🐙'; if(/イカ/.test(n))return '🦑'; if(/エビ|海老/.test(n))return '🦐'; return '🐟'; }
+
+function card({img, emoji, isNew, stock, name, origin, size, price, unit, multi}){
+  return `<div class="item-card">
+    <div class="item-img">${img ? `<img src="${esc(img)}" alt="${esc(name)}" loading="lazy">` : `<span>${emoji||'🐟'}</span>`}</div>
+    <div class="item-body">
+      ${isNew||stock ? `<div class="item-tags">${isNew?'<span class="item-new">NEW</span>':''}${stock?`<span class="item-stock">${esc(stock)}</span>`:''}</div>` : ''}
+      <p class="item-name">${esc(name)}</p>
+      <p class="item-origin">${esc(origin)}${size ? ` <span class="item-size">${esc(size)}</span>` : ''}</p>
+      <p class="item-price${multi?' multi':''}">${price}<span class="item-unit">${unit ? esc(unit) : ''}</span></p>
+    </div></div>`;
+}
+function makeCard(it, i, isNew){
+  return card({img: it.image, emoji: catchEmoji(it.name), isNew, name: it.name, origin: it.origin, price: esc(it.price), unit: it.unit});
+}
 function catchCards(){
   const pics = {};   // スプレッドシートの商品の写真を、魚の名前で引く
   [...(sheetData?.newItems||[]), ...(sheetData?.allItems||[])].forEach(it => { if (it.image) pics[fishKey(it.name)] = it.image; });
-  return catchData.items.map((it,i) => {
+  return catchData.items.map(it => {
     const key = fishKey(it.name);
-    // LINEで送った写真（AIが商品と合わせたもの）→ なければスプレッドシートの同じ魚の写真
+    // LINEで送った写真 → なければスプレッドシートの同じ魚の写真
     const img = it.image || pics[key] || Object.entries(pics).find(([k]) => k && (key.includes(k) || k.includes(key)))?.[1];
     const ps = it.prices || [], p0 = ps[0] || {};
     const same = ps.every(p => p.yen === p0.yen && p.unit === p0.unit);
-    const price = same ? `¥${p0.yen.toLocaleString()}` : ps.map(p => `${p.label?esc(p.label)+' ':''}¥${p.yen.toLocaleString()}`).join(' / ');
-    return `<div class="item-card new-card">
-      <div class="item-img ${bgCycle[i%3]}">${img ? `<img src="${esc(img)}" style="width:100%;height:100%;object-fit:cover;">` : `<span style="font-size:38px;">${catchEmoji(it.name)}</span>`}</div>
-      <div class="item-body">
-        <span class="item-new">NEW</span>${it.stock ? `<span class="item-stock">${esc(it.stock)}</span>` : ''}
-        <p class="item-name">${esc(it.name)}</p>
-        <p class="item-origin">${esc(it.origin)}${it.size ? ` <span class="item-size">${esc(it.size)}</span>` : ''}</p>
-        <span class="item-price">${price}</span><span class="item-unit">/${esc(p0.unit||'')}</span>
-      </div></div>`;
+    const price = same ? `¥${(p0.yen||0).toLocaleString()}` : ps.map(p => `${p.label?esc(p.label)+' ':''}¥${p.yen.toLocaleString()}`).join(' / ');
+    return card({img, emoji: catchEmoji(it.name), isNew: true, stock: it.stock, name: it.name, origin: it.origin, size: it.size, price, unit: p0.unit ? '/'+p0.unit : '', multi: !same});
   }).join('');
 }
 function catchFresh(){
@@ -591,74 +616,70 @@ function renderCatch(){
   const head = document.getElementById('catch-head');
   if (!catchFresh()) { head.style.display = 'none'; return false; }
   const d = new Date(catchData.at), w = '日月火水木金土'[d.getDay()];
-  head.innerHTML = `<b>📅 ${d.getMonth()+1}月${d.getDate()}日（${w}）の水揚げ・入荷情報</b><span>LINE配信から自動で更新しています。数に限りがあります。</span>`;
+  const label = `${d.getMonth()+1}月${d.getDate()}日（${w}）`;
+  head.innerHTML = `<span class="live"><i></i>LINE配信から自動更新</span><b>${label}の水揚げ・入荷 ${catchData.items.length}品</b><span>数に限りがあります。</span>`;
   head.style.display = 'flex';
   document.getElementById('grid-new').innerHTML = catchCards();
+  document.querySelector('#heroTag span').textContent = `${label}の入荷 ${catchData.items.length}品を公開中 →`;
   return true;
 }
 function loadCatch(){
   if (!CATCH_URL) return;
   fetch(CATCH_URL).then(r => r.json()).then(d => { catchData = d; renderCatch(); }).catch(() => {});
 }
-
 function renderItems(data){
   sheetData = data;
-  const newItems = data.newItems || [];
-  const allItems = data.allItems || [];
-  const all = [...newItems, ...allItems];
-
+  const newItems = data.newItems || [], allItems = data.allItems || [], all = [...newItems, ...allItems];
   if (!renderCatch()) document.getElementById('grid-new').innerHTML = newItems.length
     ? newItems.map((it,i)=>makeCard(it,i,true)).join('')
-    : '<p style="color:#aaa;font-size:14px;padding:1rem;">現在新着アイテムはありません</p>';
-
+    : '<p style="color:#8a979f;font-size:14px;padding:1rem;">現在、新しい入荷情報はありません。</p>';
   document.getElementById('grid-all').innerHTML = all.length
     ? all.map((it,i)=>makeCard(it,i,false)).join('')
-    : '<p style="color:#aaa;font-size:14px;padding:1rem;">アイテムがありません</p>';
-
+    : '<p style="color:#8a979f;font-size:14px;padding:1rem;">アイテムがありません</p>';
   document.getElementById('grid-market').innerHTML = all.map(it=>`
-    <div class="market-item">
-      <p class="market-fish">${it.name}</p>
-      <p class="market-range">${it.price}${it.unit}</p>
-      <p class="market-sub">${it.origin}</p>
-    </div>`).join('');
+    <div class="market-item"><p class="market-fish">${esc(it.name)}</p><p class="market-range">${esc(it.price)}${esc(it.unit)}</p><p class="market-sub">${esc(it.origin)}</p></div>`).join('');
 }
-
-function showLoading(){
-  ['grid-new','grid-all','grid-market'].forEach(id=>{
-    const el = document.getElementById(id);
-    if(el) el.innerHTML = '<p style="color:#aaa;font-size:13px;padding:1rem;">読み込み中...</p>';
-  });
-}
-
 function loadItems(){
-  showLoading();
+  ['grid-new','grid-all','grid-market'].forEach(id=>{ document.getElementById(id).innerHTML = '<p style="color:#8a979f;font-size:13px;padding:1rem;">読み込み中...</p>'; });
   loadCatch();
-  fetch(GAS_URL)
-    .then(r=>r.json())
-    .then(data=>renderItems(data))
-    .catch(()=>{
-      ['grid-new','grid-all','grid-market'].forEach(id=>{
-        if (id === 'grid-new' && catchFresh()) return;   // 水揚げ情報は出せている
-        const el = document.getElementById(id);
-        if(el) el.innerHTML = '<p style="color:#e05a30;font-size:13px;padding:1rem;">データ読み込みエラー</p>';
-      });
+  fetch(GAS_URL).then(r=>r.json()).then(renderItems).catch(()=>{
+    ['grid-new','grid-all','grid-market'].forEach(id=>{
+      if (id === 'grid-new' && catchFresh()) return;   // 水揚げ情報は出せている
+      document.getElementById(id).innerHTML = '<p style="color:#e2482c;font-size:13px;padding:1rem;">データを読み込めませんでした。時間をおいて開き直してください。</p>';
     });
+  });
 }
-
 function switchItemTab(tab){
-  document.querySelectorAll('.items-tab').forEach((b,i)=>{
-    b.classList.toggle('active', ['new','all','market'][i]===tab);
-  });
-  document.querySelectorAll('.items-panel').forEach((p,i)=>{
-    p.classList.toggle('active', ['tab-new','tab-all','tab-market'][i]==='tab-'+tab);
-  });
+  document.querySelectorAll('.items-tab').forEach((b,i)=>b.classList.toggle('active', ['new','all','market'][i]===tab));
+  document.querySelectorAll('.items-panel').forEach(p=>p.classList.toggle('active', p.id==='tab-'+tab));
 }
 
-// ===== FADE IN =====
-const observer = new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
-},{threshold:0.12});
-document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+// ===== 時間の計算 =====
+const $ = id => document.getElementById(id);
+function calc(){
+  const days=+$('cDays').value, hours=+$('cHours').value, prep=+$('cPrep').value, wage=+$('cWage').value;
+  $('oDays').textContent = days+'回';
+  $('oHours').textContent = hours+'時間';
+  $('oPrep').textContent = prep+'分';
+  $('oWage').textContent = wage.toLocaleString()+'円';
+  const month = days*hours*4.3 + prep/60*5*4.3;   // 1か月=4.3週、下処理は営業日（週5日）
+  $('rMonth').textContent = Math.round(month);
+  $('rYear').textContent = Math.round(month*12).toLocaleString()+'時間';
+  $('rDaysOff').textContent = Math.round(month*12/8)+'日分 / 年';
+  $('rYen').textContent = (Math.round(month*wage/100)*100).toLocaleString()+'円 / 月';
+}
+['cDays','cHours','cPrep','cWage'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+
+// ===== 動き =====
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+const chatIO = new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
+  document.querySelectorAll('#chat .msg').forEach((m,i)=>setTimeout(()=>m.classList.add('show'), 300+i*700)); chatIO.disconnect(); }),{threshold:.3});
+chatIO.observe($('chat'));
+const nav=$('nav'), mbar=$('mbar');
+function onScroll(){ const y=scrollY; nav.classList.toggle('solid', y>40); mbar.classList.toggle('on', y>innerHeight*.8); }
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
 loadItems();
 </script>
