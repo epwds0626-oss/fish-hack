@@ -7,7 +7,7 @@
 <meta name="description" content="大洗港で水揚げされた地魚を、三枚おろし・フィレ・グラム指定で飲食店へ。14時までの注文で即日発送、翌朝お届け。注文はいつものLINEで。初期費用・月会費0円。">
 <meta property="og:title" content="Fish Hack | 仕入れに、もう朝を使わない。">
 <meta property="og:description" content="大洗港の朝獲れ地魚を、さばいた状態で翌朝あなたの厨房へ。注文はLINEで。">
-<meta property="og:image" content="https://images.unsplash.com/photo-1563557908-b7787229f123?w=1200&h=630&fit=crop&q=75">
+<meta property="og:image" content="https://epwds0626-oss.github.io/fish-hack/img/oarai/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Inter:wght@500;700;800&display=swap" rel="stylesheet">
@@ -54,7 +54,7 @@ nav.solid .nav-links a{color:var(--ink)}
 
 /* ===== HERO ===== */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--sea)}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1563557908-b7787229f123?w=2000&q=75&auto=format&fit=crop') center 40%/cover no-repeat;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
+.hero-bg{position:absolute;inset:0;background:url('img/oarai/hero.jpg') center 55%/cover no-repeat;transform:scale(1.04);animation:heroZoom 18s ease-out forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
 .hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,30,.55) 0%,rgba(6,20,30,.35) 35%,rgba(6,20,30,.92) 100%)}
 .hero-in{position:relative;z-index:1;padding:140px 0 72px;width:100%}
@@ -122,6 +122,16 @@ nav.solid .nav-links a{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .chips span{font-size:13px;font-weight:700;background:var(--ice);border:1px solid var(--line);padding:5px 12px;border-radius:999px}
 .chips span.hot{background:#fdece8;border-color:#f6c7bd;color:var(--red-dk)}
+
+/* ===== OARAI GALLERY ===== */
+#oarai{background:var(--sea);color:#fff}
+#oarai .lead{color:rgba(255,255,255,.72)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;grid-auto-flow:dense;gap:10px;margin-top:40px}
+.gal figure{position:relative;overflow:hidden;border-radius:14px;background:#0f3044}
+.gal figure.w{grid-column:span 2}.gal figure.t{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 
 /* ===== ITEMS ===== */
 #items{background:var(--ice)}
@@ -223,7 +233,7 @@ nav.solid .nav-links a{color:var(--ink)}
 
 /* ===== CTA ===== */
 #cta{position:relative;color:#fff;text-align:center;padding:120px 0;overflow:hidden;background:var(--sea)}
-#cta .bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1601699006891-c27e05b161c9?w=1800&q=70&auto=format&fit=crop') center/cover;opacity:.35}
+#cta .bg{position:absolute;inset:0;background:url('img/oarai/port.jpg') center 70%/cover;opacity:.4}
 #cta .wrap{position:relative}
 #cta .h2{margin-bottom:14px}
 #cta p{color:rgba(255,255,255,.85);margin-bottom:30px}
@@ -258,6 +268,7 @@ footer a{color:rgba(255,255,255,.75)}
   .str-photo{aspect-ratio:16/10}
   .str-body{padding:26px 22px 28px}
   .save{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
   .flow{grid-template-columns:1fr 1fr}
   .items-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .mbar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -6px 20px -10px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .3s}
@@ -285,6 +296,7 @@ footer a{color:rgba(255,255,255,.75)}
     <div class="nav-links">
       <a href="#time">時間の計算</a>
       <a href="#strength">3つの強み</a>
+      <a href="#oarai">大洗港</a>
       <a href="#items">今日の入荷</a>
       <a href="#line">LINE注文</a>
       <a href="#faq">よくある質問</a>
@@ -295,7 +307,7 @@ footer a{color:rgba(255,255,255,.75)}
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="hero-bg" role="img" aria-label="氷の上に並ぶ新鮮な魚"></div>
+  <div class="hero-bg" role="img" aria-label="朝の大洗港の魚市場"></div>
   <div class="wrap hero-in">
     <a href="#items" class="hero-tag" id="heroTag" style="text-decoration:none;color:#fff"><i></i><span>大洗港から、毎日の水揚げ情報を更新中</span></a>
     <h1>仕入れに、<br>もう<em>朝</em>を使わない。</h1>
@@ -382,7 +394,7 @@ footer a{color:rgba(255,255,255,.75)}
     <p class="lead">全国の産地から何でも選べる仕入れサービスとはちがい、Fish Hackは大洗港ひとつに絞っています。そのぶん、水揚げから発送までが短く、届いた日にそのまま使える状態でお送りします。</p>
     <div class="str">
       <article class="str-item fade">
-        <div class="str-photo"><img src="https://images.unsplash.com/photo-1797118611363-f1972d282f02?w=1100&q=72&auto=format&fit=crop" alt="魚をおろしている手元" loading="lazy"><span class="num">01</span></div>
+        <div class="str-photo"><img src="img/oarai/fillet.jpg" alt="おろしたばかりの白身魚。身が透きとおっている" loading="lazy"><span class="num">01</span></div>
         <div class="str-body">
           <h3>さばいてから届けるので、<br>届いたらすぐ仕込める。</h3>
           <p>三枚おろし、フィレ、柵どり、グラム指定のカットまで、ご要望に合わせて下処理してお届けします。ウロコや内臓の処理、そのあとの掃除やゴミ出しが要らなくなり、必要な分だけ仕入れられるのでロスも減ります。</p>
@@ -390,7 +402,7 @@ footer a{color:rgba(255,255,255,.75)}
         </div>
       </article>
       <article class="str-item fade">
-        <div class="str-photo"><img src="https://images.unsplash.com/photo-1601699006891-c27e05b161c9?w=1100&q=72&auto=format&fit=crop" alt="漁船が並ぶ漁港" loading="lazy"><span class="num">02</span></div>
+        <div class="str-photo"><img src="img/oarai/ikeshi.jpg" alt="大洗港の魚市場で、海水をかけ流して活かしたまま並ぶ魚" loading="lazy"><span class="num">02</span></div>
         <div class="str-body">
           <h3>大洗港の水揚げを、<br>放血・神経締めで最速処理。</h3>
           <p>大洗港は大きな川が流れ込み、暖流と寒流がぶつかる海。身質がよく、魚種も豊富です。水揚げされた地魚をすぐに放血・神経締めし、鮮度と旨みを落とさずに発送します。</p>
@@ -405,6 +417,27 @@ footer a{color:rgba(255,255,255,.75)}
           <div class="chips"><span class="hot">料理人目線の下処理</span><span>使い方の相談OK</span><span>担当者と直接やりとり</span></div>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- OARAI -->
+<section id="oarai">
+  <div class="wrap">
+    <p class="eyebrow" style="color:#ff9c86">Oarai port</p>
+    <h2 class="h2">これが、大洗港の朝です。</h2>
+    <p class="lead">漁船が港に戻ると、その日の魚が次々と並びます。写真はすべて、私たちが大洗港で撮影したものです。</p>
+    <div class="gal">
+      <figure class="w t fade"><img src="img/oarai/g-buckets.jpg" alt="大洗港の魚市場に並ぶ、魚の入った桶" loading="lazy"><figcaption>水揚げされた魚が、船ごとに並ぶ</figcaption></figure>
+      <figure class="t fade"><img src="img/oarai/g-iseebi.jpg" alt="桶に入った活きた伊勢エビ" loading="lazy"><figcaption>活きた伊勢エビ</figcaption></figure>
+      <figure class="fade"><img src="img/oarai/g-tachiuo.jpg" alt="氷の上のタチウオ" loading="lazy"><figcaption>タチウオ</figcaption></figure>
+      <figure class="fade"><img src="img/oarai/g-shirasu.jpg" alt="かごいっぱいのシラス" loading="lazy"><figcaption>朝獲れのシラス</figcaption></figure>
+      <figure class="w fade"><img src="img/oarai/g-sort.jpg" alt="魚市場で魚を仕分けする人たち" loading="lazy"><figcaption>競りの前の仕分け</figcaption></figure>
+      <figure class="t fade"><img src="img/oarai/g-katsugyo.jpg" alt="水の中で泳ぐ活魚" loading="lazy"><figcaption>活かしたまま</figcaption></figure>
+      <figure class="t fade"><img src="img/oarai/g-hamaguri.jpg" alt="生け簀のハマグリとヒラメ" loading="lazy"><figcaption>生け簀のハマグリとヒラメ</figcaption></figure>
+      <figure class="w fade"><img src="img/oarai/mekiki.jpg" alt="海水をかけ流す桶の魚を確かめる人" loading="lazy"><figcaption>海水をかけ流して鮮度を保つ</figcaption></figure>
+      <figure class="w fade"><img src="img/oarai/g-madai.jpg" alt="桶に並ぶマダイ" loading="lazy"><figcaption>マダイ</figcaption></figure>
+      <figure class="w fade"><img src="img/oarai/port2.jpg" alt="大洗港に並ぶ漁船" loading="lazy"><figcaption>大洗港の漁船</figcaption></figure>
     </div>
   </div>
 </section>
@@ -484,7 +517,7 @@ footer a{color:rgba(255,255,255,.75)}
         <div class="screen-top"><span>‹ Fish Hack</span><span>≡</span></div>
         <div class="chat" id="chat">
           <div class="msg fh"><span class="who">Fish Hack</span>おはようございます。本日の水揚げです🐟<br>○活ヒラメ 大洗産 2kgup ¥4,200/kg<br>○活マダイ 大洗産 ¥2,600/kg<br>○活マガキ 宮城県産 ¥380/個</div>
-          <div class="msg fh pic"><div class="pg"><img src="img/kaki.jpg" alt=""><img src="img/hamaguri-box.jpg" alt=""><img src="img/tako.jpg" alt=""><img src="img/uni.jpg" alt=""></div></div>
+          <div class="msg fh pic"><div class="pg"><img src="img/oarai/g-madai.jpg" alt=""><img src="img/oarai/g-iseebi.jpg" alt=""><img src="img/oarai/g-tachiuo.jpg" alt=""><img src="img/oarai/g-hamaguri.jpg" alt=""></div></div>
           <div class="msg me">ヒラメ2kg、三枚おろしで。<br>カキも20個お願いします！</div>
           <div class="msg fh"><span class="who">Fish Hack</span>ご注文ありがとうございます。<br>本日発送、明日の朝お届けします。</div>
         </div>
@@ -559,7 +592,7 @@ footer a{color:rgba(255,255,255,.75)}
 <footer>
   <div class="wrap">
     <span>© 2025 Fish Hack / One Table Design</span>
-    <span>写真の一部：<a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>（イメージ）</span>
+    <span>写真：大洗港で撮影（一部 <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a> のイメージ写真）</span>
   </div>
 </footer>
 
